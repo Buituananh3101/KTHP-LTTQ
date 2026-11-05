@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.Design.Serialization;
 using System.Data;
 using System.Drawing;
 using System.Linq;
@@ -22,9 +23,8 @@ namespace KTHP_LTTQ
         private void Form1_Load(object sender, EventArgs e)
         {
             // 2.1
-            cboPhongBan.Items.Add("Kế toán");
-            cboPhongBan.Items.Add("Thu ngân");
-            cboPhongBan.Items.Add("Bảo vệ");
+            cboPhongBan.DataSource = dtb.ReadData("select phongban from tblNhanVien");
+            cboPhongBan.DisplayMember = "phongban";
 
             // 2.2
             bsua.Enabled = false;
@@ -35,6 +35,23 @@ namespace KTHP_LTTQ
 
             // 2.4
             lchao.Text = "Xin chào: Tuấn Anh";
+        }
+
+        private void dgv_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // 3.1
+            tma.Text = dgv.CurrentRow.Cells[0].Value.ToString();
+            tten.Text = dgv.CurrentRow.Cells[1].Value.ToString();
+            tsdt.Text = dgv.CurrentRow.Cells[2].Value.ToString();
+            if (dgv.CurrentRow.Cells[3].Value.ToString()=="nam") rbnam.Checked = true; else rbnu.Checked = true;
+            tLuong.Text = dgv.CurrentRow.Cells[5].Value.ToString();
+            pic.Image = Image.FromFile(Application.StartupPath + "\\Images\\" + dgv.CurrentRow.Cells[6].Value.ToString()+".png"); pic.SizeMode = PictureBoxSizeMode.StretchImage;
+
+            // 3.2
+            bsua.Enabled = true;
+            bxoa.Enabled = true;
+            bthem.Enabled = false;
+
         }
     }
 }
