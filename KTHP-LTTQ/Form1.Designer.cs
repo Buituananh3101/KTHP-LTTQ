@@ -88,6 +88,7 @@
             this.banh.TabIndex = 7;
             this.banh.Text = "Ảnh";
             this.banh.UseVisualStyleBackColor = true;
+            this.banh.Click += new System.EventHandler(this.banh_Click);
             // 
             // rbnu
             // 
@@ -237,6 +238,7 @@
             this.bthem.TabIndex = 7;
             this.bthem.Text = "T&hêm";
             this.bthem.UseVisualStyleBackColor = true;
+            this.bthem.Click += new System.EventHandler(this.bthem_Click);
             // 
             // bsua
             // 
