@@ -10,7 +10,7 @@ namespace KTHP_LTTQ.Classes
 {
     internal class DataProcessing
     {
-        string strConnect = "Data Source=localhost\\SQLEXPRESS; Database=lttqclass8; Integrated Security=true"; 
+        string strConnect = "Data Source=localhost\\SQLEXPRESS; Database=LTTQQLCongViec; Integrated Security=true"; 
         SqlConnection sqlConnection = null;
 
         void openConnect()
