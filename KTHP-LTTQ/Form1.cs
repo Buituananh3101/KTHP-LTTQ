@@ -66,6 +66,25 @@ namespace KTHP_LTTQ
             }
         }
 
+        private void bthem_Click(object sender, EventArgs e)
+        {
+            // 5.1
+            if (tma.Text == "" ){ MessageBox.Show("Vui lòng nhập"); tma.Focus(); return; }
+            if (tten.Text == "" ){ MessageBox.Show("Vui lòng nhập"); tten.Focus(); return; }
+            if (rbnam.Checked==false && rbnu.Checked == false) { MessageBox.Show("Vui lòng nhập"); return; }
+            if (tLuong.Text == "" ){ MessageBox.Show("Vui lòng nhập"); tLuong.Focus(); return; }
 
+            // 5.2
+            DataTable dt = dtb.ReadData($"SELECT * FROM tblNhanVien WHERE MaNV = N'{tma.Text}'");
+            if (dt.Rows.Count > 0){ MessageBox.Show("Mã nhân viên đã tồn tại"); tma.Focus(); return; }
+
+            // 5.3
+            string gt = rbnam.Checked ? "nam" : "nữ";
+            string sql = $"INSERT INTO tblNhanVien VALUES (N'{tma.Text}', N'{tten.Text}', N'{tsdt.Text}', N'{gt}', N'{cboPhongBan.Text}', {tLuong.Text}, N'{tenAnh}', N'{tma.Text}')";
+
+            dtb.ChangeData(sql);
+            dgv.DataSource = dtb.ReadData("SELECT * FROM tblNhanVien");
+
+        }
     }
 }
