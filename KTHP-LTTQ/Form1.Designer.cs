@@ -29,19 +29,19 @@
         private void InitializeComponent()
         {
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.tma = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.tten = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
             this.tluong = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.tten = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.tma = new System.Windows.Forms.TextBox();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.dgv = new System.Windows.Forms.DataGridView();
+            this.label1 = new System.Windows.Forms.Label();
             this.bthem = new System.Windows.Forms.Button();
             this.bsua = new System.Windows.Forms.Button();
             this.bxoa = new System.Windows.Forms.Button();
             this.bthoat = new System.Windows.Forms.Button();
-            this.label4 = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgv)).BeginInit();
@@ -63,6 +63,55 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Thông tin công việc";
             // 
+            // tluong
+            // 
+            this.tluong.Location = new System.Drawing.Point(334, 142);
+            this.tluong.Name = "tluong";
+            this.tluong.Size = new System.Drawing.Size(281, 22);
+            this.tluong.TabIndex = 1;
+            this.tluong.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.tluong_KeyPress);
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(179, 145);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(91, 16);
+            this.label3.TabIndex = 0;
+            this.label3.Text = "Lương tháng";
+            // 
+            // tten
+            // 
+            this.tten.Location = new System.Drawing.Point(334, 98);
+            this.tten.Name = "tten";
+            this.tten.Size = new System.Drawing.Size(281, 22);
+            this.tten.TabIndex = 1;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(179, 61);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(99, 16);
+            this.label4.TabIndex = 0;
+            this.label4.Text = "Mã công việc";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(179, 101);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(105, 16);
+            this.label2.TabIndex = 0;
+            this.label2.Text = "Tên công việc";
+            // 
+            // tma
+            // 
+            this.tma.Location = new System.Drawing.Point(334, 55);
+            this.tma.Name = "tma";
+            this.tma.Size = new System.Drawing.Size(281, 22);
+            this.tma.TabIndex = 1;
+            // 
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.dgv);
@@ -73,6 +122,17 @@
             this.groupBox2.TabIndex = 0;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Danh sách công việc";
+            // 
+            // dgv
+            // 
+            this.dgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgv.Location = new System.Drawing.Point(0, 36);
+            this.dgv.Name = "dgv";
+            this.dgv.RowHeadersWidth = 51;
+            this.dgv.RowTemplate.Height = 24;
+            this.dgv.Size = new System.Drawing.Size(768, 159);
+            this.dgv.TabIndex = 0;
+            this.dgv.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellClick);
             // 
             // label1
             // 
@@ -85,55 +145,6 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Danh mục công việc";
             // 
-            // tma
-            // 
-            this.tma.Location = new System.Drawing.Point(334, 55);
-            this.tma.Name = "tma";
-            this.tma.Size = new System.Drawing.Size(281, 22);
-            this.tma.TabIndex = 1;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(179, 101);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(105, 16);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "Tên công việc";
-            // 
-            // tten
-            // 
-            this.tten.Location = new System.Drawing.Point(334, 98);
-            this.tten.Name = "tten";
-            this.tten.Size = new System.Drawing.Size(281, 22);
-            this.tten.TabIndex = 1;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(179, 145);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(91, 16);
-            this.label3.TabIndex = 0;
-            this.label3.Text = "Lương tháng";
-            // 
-            // tluong
-            // 
-            this.tluong.Location = new System.Drawing.Point(334, 142);
-            this.tluong.Name = "tluong";
-            this.tluong.Size = new System.Drawing.Size(281, 22);
-            this.tluong.TabIndex = 1;
-            // 
-            // dgv
-            // 
-            this.dgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgv.Location = new System.Drawing.Point(0, 36);
-            this.dgv.Name = "dgv";
-            this.dgv.RowHeadersWidth = 51;
-            this.dgv.RowTemplate.Height = 24;
-            this.dgv.Size = new System.Drawing.Size(768, 159);
-            this.dgv.TabIndex = 0;
-            // 
             // bthem
             // 
             this.bthem.Location = new System.Drawing.Point(281, 591);
@@ -142,6 +153,7 @@
             this.bthem.TabIndex = 1;
             this.bthem.Text = "Thêm";
             this.bthem.UseVisualStyleBackColor = true;
+            this.bthem.Click += new System.EventHandler(this.bthem_Click);
             // 
             // bsua
             // 
@@ -160,6 +172,7 @@
             this.bxoa.TabIndex = 1;
             this.bxoa.Text = "Xóa";
             this.bxoa.UseVisualStyleBackColor = true;
+            this.bxoa.Click += new System.EventHandler(this.bxoa_Click);
             // 
             // bthoat
             // 
@@ -169,15 +182,7 @@
             this.bthoat.TabIndex = 1;
             this.bthoat.Text = "Thoát";
             this.bthoat.UseVisualStyleBackColor = true;
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(179, 61);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(99, 16);
-            this.label4.TabIndex = 0;
-            this.label4.Text = "Mã công việc";
+            this.bthoat.Click += new System.EventHandler(this.bthoat_Click);
             // 
             // Form1
             // 
