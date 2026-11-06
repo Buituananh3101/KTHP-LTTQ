@@ -65,7 +65,7 @@ namespace KTHP_LTTQ
             DataTable dt = dtb.ReadData($@"select ma from VatLieu where ma='{tma.Text}'");
             if (dt.Rows.Count > 0) { MessageBox.Show("Trùng mã"); tma.Focus(); return; }
 
-            dtb.ChangeData($@"insert VatLieu values(N'{tma.Text}',N'{tten.Text}',N'{tdvt.Text}',N'{tnhap.Text}',N'{tban.Text}','{tsl.Text}',N'{tenanh}',N'{tghichu.Text}')");
+            dtb.ChangeData($@"insert into VatLieu values(N'{tma.Text}',N'{tten.Text}',N'{tdvt.Text}',N'{tnhap.Text}',N'{tban.Text}','{tsl.Text}',N'{tenanh}',N'{tghichu.Text}')");
 
             dgv.DataSource = dtb.ReadData($"select * from VatLieu");
 
@@ -116,7 +116,7 @@ namespace KTHP_LTTQ
             tnhap.Text = "";
             tban.Text = "";
             tsl.Text = "";
-            //pic.dele
+            pic.Image = null;
             tghichu.Text = "";
 
             bthem.Enabled = true;
