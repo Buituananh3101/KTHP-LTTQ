@@ -46,7 +46,7 @@ namespace KTHP_LTTQ
             tsdt.Text = dgv.CurrentRow.Cells[2].Value.ToString();
             if (dgv.CurrentRow.Cells[3].Value.ToString()=="nam") rbnam.Checked = true; else rbnu.Checked = true;
             tLuong.Text = dgv.CurrentRow.Cells[5].Value.ToString();
-            pic.Image = Image.FromFile(Application.StartupPath + "\\Images\\" + dgv.CurrentRow.Cells[6].Value.ToString()+".png"); pic.SizeMode = PictureBoxSizeMode.StretchImage;
+            pic.Image = Image.FromFile(Application.StartupPath + "\\Images\\" + dgv.CurrentRow.Cells[6].Value.ToString()); pic.SizeMode = PictureBoxSizeMode.StretchImage;
 
             // 3.2
             bsua.Enabled = true;
