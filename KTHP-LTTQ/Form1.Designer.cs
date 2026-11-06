@@ -258,6 +258,7 @@
             this.bxoa.TabIndex = 7;
             this.bxoa.Text = "&Xóa";
             this.bxoa.UseVisualStyleBackColor = true;
+            this.bxoa.Click += new System.EventHandler(this.bxoa_Click);
             // 
             // bthoat
             // 

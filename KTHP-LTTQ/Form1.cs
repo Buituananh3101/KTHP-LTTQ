@@ -120,5 +120,33 @@ namespace KTHP_LTTQ
             bxoa.Enabled = false;
             bthem.Enabled = true;
         }
+
+        private void bxoa_Click(object sender, EventArgs e)
+        {
+            // 7.1
+            if (MessageBox.Show("Bạn có muốn xóa không?", "Thông báo", MessageBoxButtons.YesNo) == DialogResult.No) return;
+
+            // 7.2
+            string sql = $@"DELETE FROM tblNhanVien WHERE MaNV = N'{tma.Text}'";
+            dtb.ChangeData(sql);
+
+            // 7.3. Hiển thị lại 
+            dgv.DataSource = dtb.ReadData("SELECT * FROM tblNhanVien");
+
+            // 7.4. Xóa trắng 
+            tma.Text = "";
+            tten.Text = "";
+            tsdt.Text = "";
+            tLuong.Text = "";
+            cboPhongBan.Text = "";
+            rbnam.Checked = false; rbnu.Checked = false;
+            pic.Image = null;
+            tenAnh = "";
+
+            // 7.5
+            bsua.Enabled = false;
+            bxoa.Enabled = false;
+            bthem.Enabled = true;
+        }
     }
 }
