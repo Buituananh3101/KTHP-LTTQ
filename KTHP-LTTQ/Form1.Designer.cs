@@ -89,6 +89,7 @@
             this.dgv.RowTemplate.Height = 24;
             this.dgv.Size = new System.Drawing.Size(925, 192);
             this.dgv.TabIndex = 1;
+            this.dgv.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellClick);
             // 
             // pic
             // 
@@ -161,6 +162,7 @@
             this.tnhap.Name = "tnhap";
             this.tnhap.Size = new System.Drawing.Size(249, 22);
             this.tnhap.TabIndex = 2;
+            this.tnhap.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.tnhap_KeyPress);
             // 
             // label5
             // 
@@ -177,6 +179,7 @@
             this.tban.Name = "tban";
             this.tban.Size = new System.Drawing.Size(249, 22);
             this.tban.TabIndex = 2;
+            this.tban.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.tnhap_KeyPress);
             // 
             // label6
             // 
@@ -213,6 +216,7 @@
             this.bthem.TabIndex = 3;
             this.bthem.Text = "Thêm";
             this.bthem.UseVisualStyleBackColor = true;
+            this.bthem.Click += new System.EventHandler(this.bthem_Click);
             // 
             // bsua
             // 
@@ -222,6 +226,7 @@
             this.bsua.TabIndex = 3;
             this.bsua.Text = "Sửa";
             this.bsua.UseVisualStyleBackColor = true;
+            this.bsua.Click += new System.EventHandler(this.bsua_Click);
             // 
             // bxoa
             // 
@@ -240,6 +245,7 @@
             this.bqua.TabIndex = 3;
             this.bqua.Text = "Bỏ qua";
             this.bqua.UseVisualStyleBackColor = true;
+            this.bqua.Click += new System.EventHandler(this.bqua_Click);
             // 
             // label7
             // 
@@ -256,6 +262,7 @@
             this.tsl.Name = "tsl";
             this.tsl.Size = new System.Drawing.Size(249, 22);
             this.tsl.TabIndex = 2;
+            this.tsl.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.tnhap_KeyPress);
             // 
             // Form1
             // 
