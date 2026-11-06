@@ -41,7 +41,7 @@ namespace KTHP_LTTQ
             }
         }
 
-        private void tnhap_KeyPress(object sender, KeyPressEventArgs e)
+        private void tnhap_KeyPress(object sender, KeyPressEventArgs e)///////////////////
         {
             if (!char.IsDigit(e.KeyChar) && !char.IsControl(e.KeyChar)) e.Handled = true;
 
@@ -116,7 +116,7 @@ namespace KTHP_LTTQ
             tnhap.Text = "";
             tban.Text = "";
             tsl.Text = "";
-            pic.Image = null;
+            pic.Image = null; /////////////////////////
             tghichu.Text = "";
 
             bthem.Enabled = true;
