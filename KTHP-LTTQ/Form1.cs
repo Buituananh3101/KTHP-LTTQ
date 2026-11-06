@@ -23,8 +23,9 @@ namespace KTHP_LTTQ
         private void Form1_Load(object sender, EventArgs e)
         {
             // 2.1
-            cboPhongBan.DataSource = dtb.ReadData("select phongban from tblNhanVien");
-            cboPhongBan.DisplayMember = "phongban";
+            cboPhongBan.Items.Add("Kế toán");
+            cboPhongBan.Items.Add("Thu ngân");
+            cboPhongBan.Items.Add("Bảo vệ");
 
             // 2.2
             bsua.Enabled = false;
