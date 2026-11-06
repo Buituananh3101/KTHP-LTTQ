@@ -45,6 +45,7 @@ namespace KTHP_LTTQ
             tten.Text = dgv.CurrentRow.Cells[1].Value.ToString();
             tsdt.Text = dgv.CurrentRow.Cells[2].Value.ToString();
             if (dgv.CurrentRow.Cells[3].Value.ToString()=="nam") rbnam.Checked = true; else rbnu.Checked = true;
+            cboPhongBan.Text = dgv.CurrentRow.Cells[4].Value.ToString();
             tLuong.Text = dgv.CurrentRow.Cells[5].Value.ToString();
             pic.Image = Image.FromFile(Application.StartupPath + "\\Images\\" + dgv.CurrentRow.Cells[6].Value.ToString()+".png"); pic.SizeMode = PictureBoxSizeMode.StretchImage;
 
