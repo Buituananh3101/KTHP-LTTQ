@@ -248,6 +248,7 @@
             this.bsua.TabIndex = 7;
             this.bsua.Text = "&Sửa";
             this.bsua.UseVisualStyleBackColor = true;
+            this.bsua.Click += new System.EventHandler(this.bsua_Click);
             // 
             // bxoa
             // 

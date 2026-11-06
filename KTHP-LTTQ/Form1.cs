@@ -80,11 +80,45 @@ namespace KTHP_LTTQ
 
             // 5.3
             string gt = rbnam.Checked ? "nam" : "nữ";
-            string sql = $"INSERT INTO tblNhanVien VALUES (N'{tma.Text}', N'{tten.Text}', N'{tsdt.Text}', N'{gt}', N'{cboPhongBan.Text}', {tLuong.Text}, N'{tenAnh}', N'{tma.Text}')";
-
+            string sql = $@"INSERT INTO tblNhanVien 
+                            VALUES (N'{tma.Text}', N'{tten.Text}', N'{tsdt.Text}', N'{gt}', N'{cboPhongBan.Text}', {tLuong.Text}, N'{tenAnh}', N'{tma.Text}')";
             dtb.ChangeData(sql);
+
+            // 5.4
             dgv.DataSource = dtb.ReadData("SELECT * FROM tblNhanVien");
 
+        }
+
+        private void bsua_Click(object sender, EventArgs e)
+        {
+            // 6.1
+            string gt = rbnam.Checked ? "Nam" : "Nữ";
+            string sql = $@"UPDATE tblNhanVien SET 
+                                TenNV = N'{tten.Text}', 
+                                SoDT = N'{tsdt.Text}', 
+                                GioiTinh = N'{gt}', 
+                                PhongBan = N'{cboPhongBan.Text}', 
+                                MucLuong = {tLuong.Text}, Anh = N'{tenAnh}' 
+                            WHERE MaNV = N'{tma.Text}'";
+            dtb.ChangeData(sql);
+
+            // 6.2
+            dgv.DataSource = dtb.ReadData("SELECT * FROM tblNhanVien");
+
+            // 6.3
+            tma.Text = "";
+            tten.Text = "";
+            tsdt.Text = "";
+            tLuong.Text = "";
+            cboPhongBan.Text = "";
+            rbnam.Checked = false; rbnu.Checked = false;
+            pic.Image = null;
+            tenAnh = "";
+
+            // 6.4
+            bsua.Enabled = false;
+            bxoa.Enabled = false;
+            bthem.Enabled = true;
         }
     }
 }
