@@ -10,7 +10,7 @@ namespace KTHP_LTTQ.Classes
 {
     internal class DataProcessing
     {
-        string strConnect = "Data Source=localhost\\SQLEXPRESS; Database=LTTQQLCongViec; Integrated Security=true"; 
+        string strConnect = "Data Source=localhost\\SQLEXPRESS; Database=LTTQ_De02_QLSinhVien; Integrated Security=true";
         SqlConnection sqlConnection = null;
 
         void openConnect()
@@ -36,9 +36,9 @@ namespace KTHP_LTTQ.Classes
         {
             openConnect();
 
-            SqlDataAdapter dataAdapter = new SqlDataAdapter(sqlSelect, sqlConnection); 
+            SqlDataAdapter dataAdapter = new SqlDataAdapter(sqlSelect, sqlConnection);
             DataTable tblMatHang = new DataTable();
-            dataAdapter.Fill(tblMatHang);                                            
+            dataAdapter.Fill(tblMatHang);
 
             closeConnect();
 
