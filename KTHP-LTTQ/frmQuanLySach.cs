@@ -7,15 +7,6 @@ using KTHP_LTTQ.Classes;
 
 namespace KTHP_LTTQ
 {
-    // ===== CÂU 2: Form 1 - frmQuanLySach =====
-    // 2.1 Tạo CSDL            -> file QLThuVien.sql
-    // 2.2 Nhập dữ liệu mẫu    -> file QLThuVien.sql
-    // 2.3 Khi Form hiển thị   -> frmQuanLySach_Load, load, dgv_CellClick
-    // 2.4 Nút Thêm            -> bthem_Click
-    // 2.5 Nút Xóa, Thống kê, Thoát -> bxoa_Click, bthongke_Click, bthoat_Click
-    // ===== CÂU 3: Giá trị (file DataProcessing.cs) =====
-    // 3.1 Phương thức TinhGiaTri
-    // 3.2 Cột "Giá trị" trong DataGridView -> ReadSach + DinhDangBang (gọi trong load)
     public partial class frmQuanLySach : Form
     {
         DataProcessing db = new DataProcessing();

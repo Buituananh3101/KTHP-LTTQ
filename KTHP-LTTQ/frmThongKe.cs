@@ -6,14 +6,6 @@ using KTHP_LTTQ.Classes;
 
 namespace KTHP_LTTQ
 {
-    // ===== CÂU 4: Form 2 - frmThongKe =====
-    // 4.1 ComboBox "Thể loại" có mục "Tất cả" ở đầu, chọn sẵn; DataGridView hiển thị toàn bộ -> frmThongKe_Load
-    // 4.2 Nút Tìm kiếm (Alt+T) -> btimkiem_Click
-    // 4.3 Thống kê số sách + tổng giá trị; nút Đóng (Alt+N) -> HienThi, bdong_Click
-    // ===== CÂU 5: Báo cáo (xuất PDF) - xem BaoCao.cs =====
-    // 5.1 Nút Xuất báo cáo (Alt+X): kiểm tra dữ liệu, tiêu đề, ngày lập, tên thể loại -> bxuat_Click
-    // 5.2 Bảng dữ liệu + dòng TỔNG CỘNG -> BaoCao.InTrang
-    // 5.3 Xuất ra file PDF -> BaoCao.XemVaXuatPdf
     public partial class frmThongKe : Form
     {
         DataProcessing db = new DataProcessing();

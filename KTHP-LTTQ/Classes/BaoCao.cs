@@ -7,8 +7,6 @@ using System.Windows.Forms;
 
 namespace KTHP_LTTQ.Classes
 {
-    // ===== BÁO CÁO DÙNG CHUNG (Câu 5) - KHÔNG CẦN SỬA khi đổi đề =====
-    // Chỉ cần gán các thuộc tính ở dưới rồi gọi XemVaXuatPdf() (xem ví dụ trong frmThongKe.bxuat_Click)
     internal class BaoCao
     {
         // ----- Thông tin cần gán -----
