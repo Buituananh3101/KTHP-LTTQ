@@ -13,7 +13,7 @@ namespace KTHP_LTTQ.Classes
     internal class DataProcessing
     {
         // >>> SỬA 1: tên CSDL của đề
-        string strConnect = "Data Source=localhost\\SQLEXPRESS; Database=QLThuVien; Integrated Security=true";
+        string strConnect = "Data Source=localhost\\SQLEXPRESS; Database=LTTQ_De03_QLThuVien; Integrated Security=true";
         SqlConnection sqlConnection = null;
 
         void openConnect()
