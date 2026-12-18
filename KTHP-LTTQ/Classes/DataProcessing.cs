@@ -102,7 +102,7 @@ namespace KTHP_LTTQ.Classes
             }
 
             dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgv.DefaultCellStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 5.5f);
+            dgv.DefaultCellStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5f);
         }
     }
 }
