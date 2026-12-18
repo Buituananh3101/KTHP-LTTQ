@@ -13,7 +13,7 @@ namespace KTHP_LTTQ.Classes
     internal class DataProcessing
     {
         // >>> SỬA 1: tên CSDL của đề
-        string strConnect = "Data Source=localhost\\SQLEXPRESS; Database=LTTQ_De03_QLThuVien; Integrated Security=true";
+        string strConnect = "Data Source=localhost\\SQLEXPRESS; Database=LTTQ_De04_QLThuVien; Integrated Security=true";
         SqlConnection sqlConnection = null;
 
         void openConnect()
@@ -65,36 +65,36 @@ namespace KTHP_LTTQ.Classes
 
         // ===== 3.1 Phương thức tính "Giá trị" (không lưu trong CSDL) =====
         // >>> SỬA 2: công thức của đề
-        public static decimal TinhGiaTri(int soLuong, decimal donGia, int namXB)
+        public static decimal TinhGiaTri(int soLuong, decimal donGia)
         {
             decimal giaTri = soLuong * donGia;
-            if (namXB < 2020) giaTri = giaTri * 0.8m;   // XB trước 2020: khấu hao, còn 80%
+            if (soLuong > 10) giaTri = giaTri * 0.95m;  
             return giaTri;
         }
 
         // Danh sách sách (JOIN lấy tên thể loại) + cột "GiaTri" tính bằng TinhGiaTri
         // maTL = "" -> tất cả; có mã -> chỉ sách thuộc thể loại đó
         // >>> SỬA 3: câu SELECT/JOIN, tên cột, và các tham số của hàm tính
-        public DataTable ReadSach(string maTL = "")
+        public DataTable Read(string ma = "")
         {
             string sql = @"SELECT 
-                                MaSach, 
-                                TenSach, 
-                                TacGia, 
-                                NamXB, 
-                                TenTL, 
-                                SoLuong, 
-                                DonGia
-                           FROM Sach s JOIN TheLoai t ON s.MaTL = t.MaTL";
+                                MaSP, 
+                                TenSP, 
+                                TenLoai,
+                                DonViTinh, 
+                                SoLuongTon, 
+                                GiaBan, 
+                                NgayNhap
+                           FROM LoaiSP l join SanPham s on l.MaLoai=s.MaLoai";
             DataTable dt;
-            if (maTL == "") dt = ReadData(sql + " ORDER BY MaSach");
-            else            dt = ReadData(sql + " WHERE s.MaTL = @tl ORDER BY MaSach", new SqlParameter("@tl", maTL));
+            if (ma == "") dt = ReadData(sql + " ORDER BY MaSP");
+            else          dt = ReadData(sql + " WHERE s.MaLoai = @loai ORDER BY s.MaSP", new SqlParameter("@loai", ma));
 
             dt.Columns.Add("GiaTri", typeof(decimal));
             foreach (DataRow r in dt.Rows)
-                r["GiaTri"] = TinhGiaTri(Convert.ToInt32(r["SoLuong"]),
-                                         Convert.ToDecimal(r["DonGia"]),
-                                         Convert.ToInt32(r["NamXB"]));
+                r["GiaTri"] = TinhGiaTri(Convert.ToInt32(r["SoLuongTon"]),
+                                         Convert.ToDecimal(r["GiaBan"])
+                                         );
             return dt;
         }
 
@@ -102,11 +102,13 @@ namespace KTHP_LTTQ.Classes
         // >>> SỬA 4: tên cột, tiêu đề, và danh sách cột tiền
         public static void DinhDangBang(DataGridView dgv)
         {
-            string[] cot = { "MaSach", "TenSach", "TacGia", "NamXB", "TenTL", "SoLuong", "DonGia", "GiaTri" };
-            string[] tieuDe = { "Mã sách", "Tên sách", "Tác giả", "Năm XB", "Thể loại", "Số lượng", "Đơn giá", "Giá trị" };
-            string[] cotTien = { "DonGia", "GiaTri" };
+            string[] cot = { "MaSP", "TenSP", "TenLoai", "DonViTinh", "SoLuongTon", "GiaBan", "NgayNhap", "GiaTri" };
+            string[] tieuDe = { "Mã SP", "Tên sản phẩm", "Loại SP", "ĐVT", "SL tồn", "Giá bán", "Ngày nhập", "Giá trị tồn" };
+            string[] cotTien = { "GiaBan", "GiaTri" };
 
             for (int i = 0; i < cot.Length; i++) dgv.Columns[cot[i]].HeaderText = tieuDe[i];
+
+            dgv.Columns["NgayNhap"].DefaultCellStyle.Format = "dd/MM/yyyy";
 
             foreach (string c in cotTien)
             {
@@ -115,6 +117,7 @@ namespace KTHP_LTTQ.Classes
                 st.FormatProvider = new CultureInfo("vi-VN");
                 st.Alignment = DataGridViewContentAlignment.MiddleRight; // căn phải
             }
+
         }
     }
 }

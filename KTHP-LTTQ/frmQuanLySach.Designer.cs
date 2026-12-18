@@ -26,155 +26,139 @@
             this.label7 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
-            this.tmasach = new System.Windows.Forms.TextBox();
-            this.ttensach = new System.Windows.Forms.TextBox();
-            this.ttacgia = new System.Windows.Forms.TextBox();
-            this.tnamxb = new System.Windows.Forms.TextBox();
-            this.cbtl = new System.Windows.Forms.ComboBox();
-            this.tsl = new System.Windows.Forms.TextBox();
-            this.tdg = new System.Windows.Forms.TextBox();
+            this.tMaSP = new System.Windows.Forms.TextBox();
+            this.tTenSP = new System.Windows.Forms.TextBox();
+            this.tDonViTinh = new System.Windows.Forms.TextBox();
+            this.tGiaBan = new System.Windows.Forms.TextBox();
+            this.tSoLuongTon = new System.Windows.Forms.TextBox();
             this.bthem = new System.Windows.Forms.Button();
             this.bxoa = new System.Windows.Forms.Button();
             this.bthongke = new System.Windows.Forms.Button();
             this.bthoat = new System.Windows.Forms.Button();
             this.dgv = new System.Windows.Forms.DataGridView();
+            this.dNgayNhap = new System.Windows.Forms.DateTimePicker();
+            this.cMaLoai = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgv)).BeginInit();
             this.SuspendLayout();
-            //
+            // 
             // label1
-            //
+            // 
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(29, 20);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(100, 20);
+            this.label1.Size = new System.Drawing.Size(149, 20);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Thông tin sách";
-            //
+            this.label1.Text = "Thông tin sản phẩm";
+            // 
             // label2
-            //
+            // 
             this.label2.AutoSize = true;
             this.label2.Location = new System.Drawing.Point(42, 68);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(65, 20);
+            this.label2.Size = new System.Drawing.Size(56, 20);
             this.label2.TabIndex = 0;
-            this.label2.Text = "Mã sách";
-            //
+            this.label2.Text = "Mã SP";
+            // 
             // label3
-            //
+            // 
             this.label3.AutoSize = true;
             this.label3.Location = new System.Drawing.Point(42, 108);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(72, 20);
+            this.label3.Size = new System.Drawing.Size(110, 20);
             this.label3.TabIndex = 0;
-            this.label3.Text = "Tên sách";
-            //
+            this.label3.Text = "Tên sản phẩm";
+            // 
             // label4
-            //
+            // 
             this.label4.AutoSize = true;
             this.label4.Location = new System.Drawing.Point(42, 148);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(60, 20);
+            this.label4.Size = new System.Drawing.Size(113, 20);
             this.label4.TabIndex = 0;
-            this.label4.Text = "Tác giả";
-            //
+            this.label4.Text = "Loại sản phẩm";
+            // 
             // label5
-            //
+            // 
             this.label5.AutoSize = true;
             this.label5.Location = new System.Drawing.Point(42, 188);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(62, 20);
+            this.label5.Size = new System.Drawing.Size(41, 20);
             this.label5.TabIndex = 0;
-            this.label5.Text = "Năm XB";
-            //
+            this.label5.Text = "ĐVT";
+            // 
             // label6
-            //
+            // 
             this.label6.AutoSize = true;
             this.label6.Location = new System.Drawing.Point(515, 68);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(70, 20);
+            this.label6.Size = new System.Drawing.Size(56, 20);
             this.label6.TabIndex = 0;
-            this.label6.Text = "Thể loại";
-            //
+            this.label6.Text = "SL tồn";
+            // 
             // label7
-            //
+            // 
             this.label7.AutoSize = true;
             this.label7.Location = new System.Drawing.Point(515, 108);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(70, 20);
+            this.label7.Size = new System.Drawing.Size(65, 20);
             this.label7.TabIndex = 0;
-            this.label7.Text = "Số lượng";
-            //
+            this.label7.Text = "Giá bán";
+            // 
             // label8
-            //
+            // 
             this.label8.AutoSize = true;
             this.label8.Location = new System.Drawing.Point(515, 148);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(65, 20);
+            this.label8.Size = new System.Drawing.Size(85, 20);
             this.label8.TabIndex = 0;
-            this.label8.Text = "Đơn giá";
-            //
+            this.label8.Text = "Ngày nhập";
+            // 
             // label9
-            //
+            // 
             this.label9.AutoSize = true;
             this.label9.Location = new System.Drawing.Point(29, 269);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(110, 20);
+            this.label9.Size = new System.Drawing.Size(160, 20);
             this.label9.TabIndex = 0;
-            this.label9.Text = "Danh sách sách";
-            //
-            // tmasach
-            //
-            this.tmasach.Location = new System.Drawing.Point(135, 69);
-            this.tmasach.Name = "tmasach";
-            this.tmasach.Size = new System.Drawing.Size(300, 26);
-            this.tmasach.TabIndex = 1;
-            //
-            // ttensach
-            //
-            this.ttensach.Location = new System.Drawing.Point(135, 109);
-            this.ttensach.Name = "ttensach";
-            this.ttensach.Size = new System.Drawing.Size(300, 26);
-            this.ttensach.TabIndex = 2;
-            //
-            // ttacgia
-            //
-            this.ttacgia.Location = new System.Drawing.Point(135, 149);
-            this.ttacgia.Name = "ttacgia";
-            this.ttacgia.Size = new System.Drawing.Size(300, 26);
-            this.ttacgia.TabIndex = 3;
-            //
-            // tnamxb
-            //
-            this.tnamxb.Location = new System.Drawing.Point(135, 189);
-            this.tnamxb.Name = "tnamxb";
-            this.tnamxb.Size = new System.Drawing.Size(300, 26);
-            this.tnamxb.TabIndex = 4;
-            //
-            // cbtl
-            //
-            this.cbtl.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbtl.FormattingEnabled = true;
-            this.cbtl.Location = new System.Drawing.Point(625, 65);
-            this.cbtl.Name = "cbtl";
-            this.cbtl.Size = new System.Drawing.Size(300, 28);
-            this.cbtl.TabIndex = 5;
-            //
-            // tsl
-            //
-            this.tsl.Location = new System.Drawing.Point(625, 109);
-            this.tsl.Name = "tsl";
-            this.tsl.Size = new System.Drawing.Size(300, 26);
-            this.tsl.TabIndex = 6;
-            //
-            // tdg
-            //
-            this.tdg.Location = new System.Drawing.Point(625, 149);
-            this.tdg.Name = "tdg";
-            this.tdg.Size = new System.Drawing.Size(300, 26);
-            this.tdg.TabIndex = 7;
-            //
+            this.label9.Text = "Danh sách sản phẩm";
+            // 
+            // tMaSP
+            // 
+            this.tMaSP.Location = new System.Drawing.Point(161, 64);
+            this.tMaSP.Name = "tMaSP";
+            this.tMaSP.Size = new System.Drawing.Size(300, 26);
+            this.tMaSP.TabIndex = 1;
+            // 
+            // tTenSP
+            // 
+            this.tTenSP.Location = new System.Drawing.Point(161, 104);
+            this.tTenSP.Name = "tTenSP";
+            this.tTenSP.Size = new System.Drawing.Size(300, 26);
+            this.tTenSP.TabIndex = 2;
+            // 
+            // tDonViTinh
+            // 
+            this.tDonViTinh.Location = new System.Drawing.Point(161, 184);
+            this.tDonViTinh.Name = "tDonViTinh";
+            this.tDonViTinh.Size = new System.Drawing.Size(300, 26);
+            this.tDonViTinh.TabIndex = 4;
+            // 
+            // tGiaBan
+            // 
+            this.tGiaBan.Location = new System.Drawing.Point(625, 109);
+            this.tGiaBan.Name = "tGiaBan";
+            this.tGiaBan.Size = new System.Drawing.Size(300, 26);
+            this.tGiaBan.TabIndex = 6;
+            // 
+            // tSoLuongTon
+            // 
+            this.tSoLuongTon.Location = new System.Drawing.Point(625, 65);
+            this.tSoLuongTon.Name = "tSoLuongTon";
+            this.tSoLuongTon.Size = new System.Drawing.Size(300, 26);
+            this.tSoLuongTon.TabIndex = 7;
+            // 
             // bthem
-            //
+            // 
             this.bthem.Location = new System.Drawing.Point(228, 231);
             this.bthem.Name = "bthem";
             this.bthem.Size = new System.Drawing.Size(75, 30);
@@ -182,9 +166,9 @@
             this.bthem.Text = "Thêm";
             this.bthem.UseVisualStyleBackColor = true;
             this.bthem.Click += new System.EventHandler(this.bthem_Click);
-            //
+            // 
             // bxoa
-            //
+            // 
             this.bxoa.Location = new System.Drawing.Point(381, 231);
             this.bxoa.Name = "bxoa";
             this.bxoa.Size = new System.Drawing.Size(75, 30);
@@ -192,9 +176,9 @@
             this.bxoa.Text = "Xóa";
             this.bxoa.UseVisualStyleBackColor = true;
             this.bxoa.Click += new System.EventHandler(this.bxoa_Click);
-            //
+            // 
             // bthongke
-            //
+            // 
             this.bthongke.Location = new System.Drawing.Point(534, 231);
             this.bthongke.Name = "bthongke";
             this.bthongke.Size = new System.Drawing.Size(101, 30);
@@ -202,9 +186,9 @@
             this.bthongke.Text = "Thống kê";
             this.bthongke.UseVisualStyleBackColor = true;
             this.bthongke.Click += new System.EventHandler(this.bthongke_Click);
-            //
+            // 
             // bthoat
-            //
+            // 
             this.bthoat.Location = new System.Drawing.Point(687, 231);
             this.bthoat.Name = "bthoat";
             this.bthoat.Size = new System.Drawing.Size(75, 30);
@@ -212,9 +196,9 @@
             this.bthoat.Text = "Thoát";
             this.bthoat.UseVisualStyleBackColor = true;
             this.bthoat.Click += new System.EventHandler(this.bthoat_Click);
-            //
+            // 
             // dgv
-            //
+            // 
             this.dgv.AllowUserToAddRows = false;
             this.dgv.AllowUserToDeleteRows = false;
             this.dgv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -226,24 +210,39 @@
             this.dgv.Size = new System.Drawing.Size(879, 131);
             this.dgv.TabIndex = 12;
             this.dgv.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellClick);
-            //
+            // 
+            // dNgayNhap
+            // 
+            this.dNgayNhap.Location = new System.Drawing.Point(625, 148);
+            this.dNgayNhap.Name = "dNgayNhap";
+            this.dNgayNhap.Size = new System.Drawing.Size(300, 26);
+            this.dNgayNhap.TabIndex = 13;
+            // 
+            // cMaLoai
+            // 
+            this.cMaLoai.FormattingEnabled = true;
+            this.cMaLoai.Location = new System.Drawing.Point(161, 140);
+            this.cMaLoai.Name = "cMaLoai";
+            this.cMaLoai.Size = new System.Drawing.Size(300, 28);
+            this.cMaLoai.TabIndex = 14;
+            // 
             // frmQuanLySach
-            //
+            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(978, 444);
+            this.Controls.Add(this.cMaLoai);
+            this.Controls.Add(this.dNgayNhap);
             this.Controls.Add(this.dgv);
             this.Controls.Add(this.bthoat);
             this.Controls.Add(this.bthongke);
             this.Controls.Add(this.bxoa);
             this.Controls.Add(this.bthem);
-            this.Controls.Add(this.tdg);
-            this.Controls.Add(this.tsl);
-            this.Controls.Add(this.cbtl);
-            this.Controls.Add(this.tnamxb);
-            this.Controls.Add(this.ttacgia);
-            this.Controls.Add(this.ttensach);
-            this.Controls.Add(this.tmasach);
+            this.Controls.Add(this.tSoLuongTon);
+            this.Controls.Add(this.tGiaBan);
+            this.Controls.Add(this.tDonViTinh);
+            this.Controls.Add(this.tTenSP);
+            this.Controls.Add(this.tMaSP);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.label8);
             this.Controls.Add(this.label7);
@@ -273,17 +272,17 @@
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.TextBox tmasach;
-        private System.Windows.Forms.TextBox ttensach;
-        private System.Windows.Forms.TextBox ttacgia;
-        private System.Windows.Forms.TextBox tnamxb;
-        private System.Windows.Forms.ComboBox cbtl;
-        private System.Windows.Forms.TextBox tsl;
-        private System.Windows.Forms.TextBox tdg;
+        private System.Windows.Forms.TextBox tMaSP;
+        private System.Windows.Forms.TextBox tTenSP;
+        private System.Windows.Forms.TextBox tDonViTinh;
+        private System.Windows.Forms.TextBox tGiaBan;
+        private System.Windows.Forms.TextBox tSoLuongTon;
         private System.Windows.Forms.Button bthem;
         private System.Windows.Forms.Button bxoa;
         private System.Windows.Forms.Button bthongke;
         private System.Windows.Forms.Button bthoat;
         private System.Windows.Forms.DataGridView dgv;
+        private System.Windows.Forms.DateTimePicker dNgayNhap;
+        private System.Windows.Forms.ComboBox cMaLoai;
     }
 }

@@ -36,14 +36,14 @@ namespace KTHP_LTTQ
 
             // >>> SỬA 11: nguồn ComboBox (bảng TheLoai, cột MaTL, TenTL) - giống SỬA 5 ở Form 1
             // 4.1 ComboBox: thêm mục "Tất cả" ở đầu danh sách và chọn sẵn
-            DataTable dtTL = db.ReadData("SELECT * FROM TheLoai");
+            DataTable dtTL = db.ReadData("SELECT * FROM LoaiSP");
             DataRow tatCa = dtTL.NewRow();
-            tatCa["MaTL"] = "";
-            tatCa["TenTL"] = "Tất cả";
+            tatCa["MaLoai"] = "";
+            tatCa["TenLoai"] = "Tất cả";
             dtTL.Rows.InsertAt(tatCa, 0);
 
-            cbtl.DisplayMember = "TenTL";
-            cbtl.ValueMember = "MaTL";
+            cbtl.DisplayMember = "TenLoai";
+            cbtl.ValueMember = "MaLoai";
             cbtl.DataSource = dtTL;
             cbtl.SelectedIndex = 0;
 
@@ -53,18 +53,18 @@ namespace KTHP_LTTQ
 
         // Nạp DataGridView theo mã thể loại ("" = tất cả), đồng thời cập nhật thống kê
         // Trả về số dòng tìm được
-        int HienThi(string maTL)
+        int HienThi(string ma)
         {
             // >>> SỬA 12: tên hàm ReadSach (SỬA 3), cột "GiaTri" cần cộng tổng, và chữ "Số sách" / "Tổng giá trị" ở dưới
-            DataTable dt = db.ReadSach(maTL);
+            DataTable dt = db.Read(ma);
             dgv.DataSource = dt;
             DataProcessing.DinhDangBang(dgv);   // 3.2 cột Giá trị cũng có ở Form 2
 
             // 4.3 Thống kê theo kết quả đang hiển thị: số sách + tổng giá trị
             decimal tong = 0;
             foreach (DataRow r in dt.Rows) tong += (decimal)r["GiaTri"];
-            lsosv.Text = "Số sách: " + dt.Rows.Count;
-            ltonghb.Text = "Tổng giá trị: " + tong.ToString("N0", vn);
+            lsosv.Text = "Số sản phẩm: " + dt.Rows.Count;
+            ltonghb.Text = "Tổng giá trị tồn: " + tong.ToString("N0", vn);
 
             return dt.Rows.Count;
         }
@@ -99,15 +99,16 @@ namespace KTHP_LTTQ
 
             // >>> SỬA 13: khối cấu hình báo cáo (tiêu đề, tên cột, tiêu đề cột, độ rộng, cột tiền, cột tổng)
             BaoCao bc = new BaoCao();
-            bc.TieuDeTrai = "THƯ VIỆN TRUNG TÂM";
-            bc.TieuDe = "THỐNG KÊ GIÁ TRỊ SÁCH";
-            bc.DongLoc = "Thể loại: " + theLoaiDangLoc;
+            bc.TieuDeTrai = "CỬA HÀNG ĐIỆN MÁY MINH KHANG";
+            bc.TieuDe = "BÁO CÁO GIÁ TRỊ TỒN KHO";
+            bc.DongLoc = "Loại SP: " + theLoaiDangLoc;
             bc.Dt = dt;
-            bc.Cot = new string[] { "MaSach", "TenSach", "TacGia", "NamXB", "SoLuong", "DonGia", "GiaTri" };
-            bc.TieuDeCot = new string[] { "Mã sách", "Tên sách", "Tác giả", "Năm XB", "Số lượng", "Đơn giá", "Giá trị" };
+            bc.Cot = new string[] { "MaSP", "TenSP", "DonViTinh", "SoLuongTon", "GiaBan", "NgayNhap", "GiaTri" };
+            bc.TieuDeCot = new string[] { "Mã SP", "Tên sản phẩm", "ĐVT", "SL tồn", "Giá bán", "Ngày nhập", "Giá trị tồn" };
             bc.RongCot = new float[] { 60, 140, 105, 50, 55, 70, 85 };
-            bc.CotSo = new string[] { "DonGia", "GiaTri" };
+            bc.CotSo = new string[] { "GiaBan", "GiaTri" };
             bc.CotTong = "GiaTri";
+
             bc.XemVaXuatPdf();
         }
     }
