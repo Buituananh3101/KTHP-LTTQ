@@ -48,11 +48,11 @@
   <ItemGroup>
     <Compile Include="Classes\BaoCao.cs" />
     <Compile Include="Classes\DataProcessing.cs" />
-    <Compile Include="frmQuanDonHang.cs">
+    <Compile Include="frmQuanLyBenhNhan.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmQuanDonHang.Designer.cs">
-      <DependentUpon>frmQuanDonHang.cs</DependentUpon>
+    <Compile Include="frmQuanLyBenhNhan.Designer.cs">
+      <DependentUpon>frmQuanLyBenhNhan.cs</DependentUpon>
     </Compile>
     <Compile Include="frmThongKe.cs">
       <SubType>Form</SubType>
@@ -62,8 +62,8 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="frmQuanDonHang.resx">
-      <DependentUpon>frmQuanDonHang.cs</DependentUpon>
+    <EmbeddedResource Include="frmQuanLyBenhNhan.resx">
+      <DependentUpon>frmQuanLyBenhNhan.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmThongKe.resx">
       <DependentUpon>frmThongKe.cs</DependentUpon>

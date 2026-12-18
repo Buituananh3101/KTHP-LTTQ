@@ -42,11 +42,11 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(42, 68);
+            this.label2.Location = new System.Drawing.Point(29, 68);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(94, 20);
+            this.label2.Size = new System.Drawing.Size(46, 20);
             this.label2.TabIndex = 0;
-            this.label2.Text = "Khách hàng";
+            this.label2.Text = "Khoa";
             // 
             // label3
             // 
@@ -114,18 +114,18 @@
             this.lsosv.AutoSize = true;
             this.lsosv.Location = new System.Drawing.Point(46, 395);
             this.lsosv.Name = "lsosv";
-            this.lsosv.Size = new System.Drawing.Size(117, 20);
+            this.lsosv.Size = new System.Drawing.Size(122, 20);
             this.lsosv.TabIndex = 6;
-            this.lsosv.Text = "Số đơn hàng: 0";
+            this.lsosv.Text = "Số bệnh nhân 0";
             // 
             // ltonghb
             // 
             this.ltonghb.AutoSize = true;
             this.ltonghb.Location = new System.Drawing.Point(400, 395);
             this.ltonghb.Name = "ltonghb";
-            this.ltonghb.Size = new System.Drawing.Size(137, 20);
+            this.ltonghb.Size = new System.Drawing.Size(115, 20);
             this.ltonghb.TabIndex = 7;
-            this.ltonghb.Text = "Tổng thành tiền: 0";
+            this.ltonghb.Text = "Tổng viện phí 0";
             // 
             // frmThongKe
             // 

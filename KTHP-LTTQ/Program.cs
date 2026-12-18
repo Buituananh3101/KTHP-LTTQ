@@ -19,13 +19,12 @@ namespace KTHP_LTTQ
             SetProcessDPIAware();
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmQuanDonHang());
+            Application.Run(new frmQuanLyBenhNhan());
         }
     }
 }
 
-//-- >>> SỬA 0(làm đầu tiên): viết lại cả file theo đề (tên CSDL, bảng, cột, dữ liệu mẫu)
-//-- ===== 2.1 Tạo CSDL QLThuVien gồm 2 bảng TheLoai và Sach =====
+
 //CREATE DATABASE LTTQ_De04_QLThuVien
 //GO
 //USE LTTQ_De04_QLThuVien
