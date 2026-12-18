@@ -25,27 +25,26 @@ namespace KTHP_LTTQ
 }
 
 
-//CREATE DATABASE LTTQ_De04_QLThuVien
+//CREATE DATABASE QLBenhVien
 //GO
-//USE LTTQ_De04_QLThuVien
+//USE QLBenhVien
 //GO
-//CREATE TABLE LoaiSP (
-//    MaLoai nvarchar(10) PRIMARY KEY,                 -- khóa chính
-//    TenLoai nvarchar(100)
+//CREATE TABLE Khoa (
+//    MaKhoa nvarchar(10) PRIMARY KEY,
+//    TenKhoa nvarchar(100)
 //)
-//CREATE TABLE SanPham (
-//    MaSP nvarchar(10) PRIMARY KEY,               -- khóa chính
-//    TenSP nvarchar(100),
-//    MaLoai nvarchar(10) REFERENCES LoaiSP(MaLoai),
-//    DonViTinh nvarchar(20),
-//    SoLuongTon int ,    -- khóa ngoại
-//    GiaBan decimal(18,0),
-//    NgayNhap date
+//CREATE TABLE BenhNhan (
+//    MaBN nvarchar(10) PRIMARY KEY,
+//    HoTen nvarchar(50),
+//    NamSinh int,
+//    MaKhoa nvarchar(10) REFERENCES Khoa(MaKhoa),
+//    NgayVao date,
+//    NgayRa date,
+//    CoBHYT bit
 //)
 
-//-- ===== 2.2 Nhập dữ liệu: 2 bản ghi TheLoai, 3 bản ghi Sach =====
-//INSERT INTO LoaiSP VALUES (N'TV', N'Tivi'), (N'TL', N'Tủ lạnh')
-//INSERT INTO SanPham VALUES
-//(N'SP001', N'Smart Tivi 55 inch', N'TV', N'Chiếc', 12, 12500000, '20261005'),
-//(N'SP002', N'Tivi 43 inch', N'TV', N'Chiếc', 3, 7900000, '20260912'),
-//(N'SP003', N'Tủ lạnh Inverter 320L', N'TL', N'Chiếc', 8, 9800000, '20261020')
+//INSERT INTO Khoa VALUES (N'K01', N'Nội tổng hợp'), (N'K02', N'Ngoại chấn thương')
+//INSERT INTO BenhNhan VALUES
+//(N'BN0101', N'Đặng Văn Hùng', 1965, N'K01', '20261202', '20261209', 1),
+//(N'BN0102', N'Lương Thị Nga', 1978, N'K02', '20261205', '20261215', 1),
+//(N'BN0104', N'Cao Văn Dũng', 1990, N'K01', '20261208', '20261220', 0)
