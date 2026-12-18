@@ -28,15 +28,15 @@ namespace KTHP_LTTQ
 
             // >>> SỬA 11: 
             // 4.1 ComboBox: thêm mục "Tất cả" ở đầu danh sách và chọn sẵn
-            DataTable dtTL = db.ReadData("SELECT * FROM LoaiSP");
-            DataRow tatCa = dtTL.NewRow();
-            tatCa["MaLoai"] = "";
-            tatCa["TenLoai"] = "Tất cả";
-            dtTL.Rows.InsertAt(tatCa, 0);
+            DataTable dt = db.ReadData("SELECT * FROM KhachHang");
+            DataRow tatCa = dt.NewRow();
+            tatCa["MaKH"] = "";
+            tatCa["TenKH"] = "Tất cả";
+            dt.Rows.InsertAt(tatCa, 0);
 
-            cbtl.DisplayMember = "TenLoai";
-            cbtl.ValueMember = "MaLoai";
-            cbtl.DataSource = dtTL;
+            cbtl.ValueMember = "MaKH";
+            cbtl.DisplayMember = "TenKH";
+            cbtl.DataSource = dt;
             cbtl.SelectedIndex = 0;
 
             // 4.1 dgv
@@ -47,16 +47,17 @@ namespace KTHP_LTTQ
         // Trả về số dòng tìm được
         int HienThi(string ma)
         {
-            // >>> SỬA 12: 
+            
             DataTable dt = db.Read(ma);
             dgv.DataSource = dt;
             DataProcessing.DinhDangBang(dgv);   // 3.2 cột Giá trị cũng có ở Form 2
 
+            // >>> SỬA 12: 
             // 4.3 Thống kê số sách + tổng giá trị
             decimal tong = 0;
             foreach (DataRow r in dt.Rows) tong += (decimal)r["GiaTri"];
-            lsosv.Text = "Số sản phẩm: " + dt.Rows.Count;
-            ltonghb.Text = "Tổng giá trị tồn: " + tong.ToString("N0", vn);
+            lsosv.Text = "Số đơn hàng: " + dt.Rows.Count;
+            ltonghb.Text = "Tổng thành tiền: " + tong.ToString("N0", vn);
 
             return dt.Rows.Count;
         }
@@ -87,14 +88,15 @@ namespace KTHP_LTTQ
 
             // >>> SỬA 13:
             BaoCao bc = new BaoCao();
-            bc.TieuDeTrai = "CỬA HÀNG ĐIỆN MÁY MINH KHANG";
-            bc.TieuDe = "BÁO CÁO GIÁ TRỊ TỒN KHO";
-            bc.DongLoc = "Loại SP: " + theLoaiDangLoc;
+
+            bc.TieuDeTrai = "CÔNG TY CP THƯƠNG MẠI HOÀNG LONG";
+            bc.TieuDe = "BÁO CÁO DOANH THU ĐƠN HÀNG";
+            bc.DongLoc = "Khách hàng: " + theLoaiDangLoc;
             bc.Dt = dt;
-            bc.Cot = new string[] { "MaSP", "TenSP", "DonViTinh", "SoLuongTon", "GiaBan", "NgayNhap", "GiaTri" };
-            bc.TieuDeCot = new string[] { "Mã SP", "Tên sản phẩm", "ĐVT", "SL tồn", "Giá bán", "Ngày nhập", "Giá trị tồn" };
-            bc.RongCot = new float[] { 60, 140, 105, 50, 55, 70, 85 };
-            bc.CotSo = new string[] { "GiaBan", "GiaTri" };
+            bc.Cot = new string[] { "SoDH", "NgayDat", "TenHang", "SoLuong", "DonGia", "DaThanhToan", "GiaTri" };
+            bc.TieuDeCot = new string[] { "Số ĐH", "Ngày đặt", "Tên hàng", "Số lượng", "Đơn giá", "Đã TT", "Thành tiền" };
+            bc.RongCot = new float[] { 65, 75, 160, 55, 70, 55, 95 };
+            bc.CotSo = new string[] { "SoLuong", "DonGia", "GiaTri" };
             bc.CotTong = "GiaTri";
 
             bc.XemVaXuatPdf();

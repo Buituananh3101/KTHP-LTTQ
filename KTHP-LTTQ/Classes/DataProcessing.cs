@@ -13,7 +13,7 @@ namespace KTHP_LTTQ.Classes
     internal class DataProcessing
     {
         // >>> SỬA 1: tên CSDL của đề
-        string strConnect = "Data Source=localhost\\SQLEXPRESS; Database=LTTQ_De04_QLThuVien; Integrated Security=true";
+        string strConnect = "Data Source=localhost\\SQLEXPRESS; Database=LTTQ_De05_QLDonHang; Integrated Security=true";
         SqlConnection sqlConnection = null;
 
         void openConnect() { sqlConnection = new SqlConnection(strConnect); if (sqlConnection.State != ConnectionState.Open) sqlConnection.Open(); }
@@ -51,8 +51,8 @@ namespace KTHP_LTTQ.Classes
         public static decimal TinhGiaTri(int soLuong, decimal donGia)
         {
             decimal giaTri = soLuong * donGia;
-            if (soLuong > 10) giaTri = giaTri * 0.95m;  
-            return giaTri;
+            if (giaTri > 2000000m) giaTri = giaTri * 0.95m;  
+            return giaTri*1.1m;
         }
 
         // Danh sách sách (JOIN lấy tên thể loại) + cột "GiaTri" tính bằng TinhGiaTri
@@ -61,22 +61,22 @@ namespace KTHP_LTTQ.Classes
         public DataTable Read(string ma = "")
         {
             string sql = @"SELECT 
-                                MaSP, 
-                                TenSP, 
-                                TenLoai,
-                                DonViTinh, 
-                                SoLuongTon, 
-                                GiaBan, 
-                                NgayNhap
-                           FROM LoaiSP l join SanPham s on l.MaLoai=s.MaLoai";
+                            SoDH, 
+                            NgayDat, 
+                            TenKH, 
+                            TenHang, 
+                            SoLuong, 
+                            DonGia, 
+                            DaThanhToan
+                        FROM KhachHang k JOIN DonHang d ON k.MaKH = d.MaKH";
             DataTable dt;
-            if (ma == "") dt = ReadData(sql + " ORDER BY MaSP");
-            else          dt = ReadData(sql + " WHERE s.MaLoai = @loai ORDER BY s.MaSP", new SqlParameter("@loai", ma));
+            if (ma == "") dt = ReadData(sql + " ORDER BY SoDH");
+            else          dt = ReadData(sql + " WHERE s.MaKH = @ma ORDER BY s.SoDH", new SqlParameter("@ma", ma));
 
             dt.Columns.Add("GiaTri", typeof(decimal));
             foreach (DataRow r in dt.Rows)
-                r["GiaTri"] = TinhGiaTri(Convert.ToInt32(r["SoLuongTon"]),
-                                         Convert.ToDecimal(r["GiaBan"])
+                r["GiaTri"] = TinhGiaTri(Convert.ToInt32(r["SoLuong"]),
+                                         Convert.ToDecimal(r["DonGia"])
                                          );
             return dt;
         }
@@ -85,8 +85,8 @@ namespace KTHP_LTTQ.Classes
         // >>> SỬA 4: tên cột, tiêu đề, và danh sách cột tiền
         public static void DinhDangBang(DataGridView dgv)
         {
-            string[] cot = { "MaSP", "TenSP", "TenLoai", "DonViTinh", "SoLuongTon", "GiaBan", "NgayNhap", "GiaTri" };
-            string[] tieuDe = { "Mã SP", "Tên sản phẩm", "Loại SP", "ĐVT", "SL tồn", "Giá bán", "Ngày nhập", "Giá trị tồn" };
+            string[] cot = { "SoDH", "NgayDat", "TenKH", "TenHang", "SoLuong", "DonGia", "DaThanhToan", "GiaTri" };
+            string[] tieuDe = { "Số ĐH", "Ngày đặt", "Khách hàng", "Tên hàng", "Số lượng", "Đơn giá", "Đã TT", "Thành tiền" };
             string[] cotTien = { "GiaBan", "GiaTri" };
 
             for (int i = 0; i < cot.Length; i++) dgv.Columns[cot[i]].HeaderText = tieuDe[i];

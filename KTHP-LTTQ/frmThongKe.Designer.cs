@@ -44,9 +44,9 @@
             this.label2.AutoSize = true;
             this.label2.Location = new System.Drawing.Point(42, 68);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(64, 20);
+            this.label2.Size = new System.Drawing.Size(94, 20);
             this.label2.TabIndex = 0;
-            this.label2.Text = "Loại SP";
+            this.label2.Text = "Khách hàng";
             // 
             // label3
             // 
@@ -114,18 +114,18 @@
             this.lsosv.AutoSize = true;
             this.lsosv.Location = new System.Drawing.Point(46, 395);
             this.lsosv.Name = "lsosv";
-            this.lsosv.Size = new System.Drawing.Size(120, 20);
+            this.lsosv.Size = new System.Drawing.Size(117, 20);
             this.lsosv.TabIndex = 6;
-            this.lsosv.Text = "Số sản phẩm: 0";
+            this.lsosv.Text = "Số đơn hàng: 0";
             // 
             // ltonghb
             // 
             this.ltonghb.AutoSize = true;
             this.ltonghb.Location = new System.Drawing.Point(400, 395);
             this.ltonghb.Name = "ltonghb";
-            this.ltonghb.Size = new System.Drawing.Size(131, 20);
+            this.ltonghb.Size = new System.Drawing.Size(137, 20);
             this.ltonghb.TabIndex = 7;
-            this.ltonghb.Text = "Tổng giá trị tồn: 0";
+            this.ltonghb.Text = "Tổng thành tiền: 0";
             // 
             // frmThongKe
             // 
@@ -144,7 +144,7 @@
             this.Controls.Add(this.label1);
             this.Name = "frmThongKe";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Thống kê sách - frmThongKe";
+            this.Text = "Thống kê - frmThongKe";
             this.Load += new System.EventHandler(this.frmThongKe_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgv)).EndInit();
             this.ResumeLayout(false);

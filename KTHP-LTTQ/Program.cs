@@ -16,7 +16,7 @@ namespace KTHP_LTTQ
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmQuanLySach());
+            Application.Run(new frmQuanDonHang());
         }
     }
 }

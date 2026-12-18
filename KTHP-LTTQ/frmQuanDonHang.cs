@@ -7,11 +7,11 @@ using KTHP_LTTQ.Classes;
 
 namespace KTHP_LTTQ
 {
-    public partial class frmQuanLySach : Form
+    public partial class frmQuanDonHang : Form
     {
         DataProcessing db = new DataProcessing();
 
-        public frmQuanLySach()
+        public frmQuanDonHang()
         {
             InitializeComponent();
         }
@@ -23,13 +23,13 @@ namespace KTHP_LTTQ
             bthem.Text = "&Thêm";           
             bxoa.Text = "&Xóa";              
             bthongke.Text = "Thống &kê";     
-            bthoat.Text = "T&hoát";          
+            bthoat.Text = "T&hoát";
 
             // >>> SỬA 5: 
             // 2.3 ComboBox 
-            cMaLoai.DisplayMember = "TenLoai";
-            cMaLoai.ValueMember = "MaLoai";
-            cMaLoai.DataSource = db.ReadData("SELECT * FROM LoaiSP");
+            cMaKH.DisplayMember = "TenKH";
+            cMaKH.ValueMember = "MaKH";
+            cMaKH.DataSource = db.ReadData("SELECT * FROM KhachHang");
 
             // 2.3 dgv
             load();
@@ -51,13 +51,13 @@ namespace KTHP_LTTQ
             var r = dgv.CurrentRow?.DataBoundItem as DataRowView;
             if (r == null) return;
 
-            tMaSP.Text = r["MaSP"].ToString();
-            tTenSP.Text = r["TenSP"].ToString();
-            cMaLoai.Text = r["TenLoai"].ToString();
-            tDonViTinh.Text = r["DonViTinh"].ToString();
-            tSoLuongTon.Text = r["SoLuongTon"].ToString();
-            tGiaBan.Text = r["GiaBan"].ToString();
-            dNgayNhap.Value = (DateTime)r["NgayNhap"];
+            tSoDH.Text = r["SoDH"].ToString();
+            dNgayDat.Value = (DateTime)r["NgayDat"];
+            cMaKH.Text = r["TenKH"].ToString();
+            tTenHang.Text = r["TenHang"].ToString();
+            tSoLuong.Text = r["SoLuong"].ToString();
+            tDonGia.Text = r["DonGia"].ToString();
+            ckDaThanhToan.Checked = Convert.ToBoolean(r["DaThanhToan"]);
 
             //tTenSP.Text = r["TenSP"].ToString();
             //cMaLoai.Text = r["TenLoai"].ToString();
@@ -69,54 +69,59 @@ namespace KTHP_LTTQ
         {
             // >>> SỬA 8:
             // 2.4.1 trống
-            if (tMaSP.Text.Trim() == "" 
-                || tTenSP.Text.Trim() == "" 
-                || tDonViTinh.Text.Trim() == "" 
-                || tGiaBan.Text.Trim() == "" 
-                || tSoLuongTon.Text.Trim() == "" 
-                || cMaLoai.SelectedValue == null)
+            if (tSoDH.Text.Trim() == "" 
+                || tTenHang.Text.Trim() == "" 
+                || tTenHang.Text.Trim() == "" 
+                || tSoLuong.Text.Trim() == "" 
+                || tDonGia.Text.Trim() == "" 
+                || cMaKH.SelectedValue == null
+            )
             {MessageBox.Show("Vui lòng nhập đầy đủ thông tin, không để trống ô nào!");return;}
 
-            // 2.4.2 dạng "SP" + 3 chữ số
-            string ma = tMaSP.Text.Trim();
-            if (ma.Length != 5 || ma[0] != 'S' || ma[1] != 'P' || !ma.Substring(2).All(char.IsDigit))
+            //cMaKH.SelectedValue == null
+            //tSoLuong.Text.Trim() == ""
+
+            // 2.4.2 dạng "SP" + 4 chữ số
+            string ma = tSoDH.Text.Trim();
+            if (ma.Length != 6 || ma[0] != 'S' || ma[1] != 'P' || !ma.Substring(2).All(char.IsDigit))
             { MessageBox.Show("Mã sai dạng"); return; }
 
-            // 2.4.3 Mã sách không trùng
-            if (db.ReadData($"SELECT MaSach FROM Sach WHERE MaSach = '{ma}'").Rows.Count > 0)
-            { MessageBox.Show("Mã sách đã tồn tại!"); return; }
+            // 2.4.3 Mã không trùng
+            if (db.ReadData($"SELECT SoDH FROM DonHang WHERE SoDH = '{ma}'").Rows.Count > 0)
+            { MessageBox.Show("Mã đã tồn tại!"); return; }
 
-            // 2.4.4 Năm xuất bản từ 1900 đến năm hiện tại
-            int nam;
-            if (!int.TryParse(tDonViTinh.Text, out nam) || nam < 1900 || nam > DateTime.Now.Year)
-            { MessageBox.Show("Năm xuất bản phải là số từ 1900 đến " + DateTime.Now.Year + "!"); return; }
+            //// 2.4.4 Năm xuất bản từ 1900 đến năm hiện tại
+            //int nam;
+            //if (!int.TryParse(tTenHang.Text, out nam) || nam < 1900 || nam > DateTime.Now.Year)
+            //{ MessageBox.Show("Năm xuất bản phải là số từ 1900 đến " + DateTime.Now.Year + "!"); return; }
 
             // 2.4.5 Số lượng >= 0
             int sl;
-            if (!int.TryParse(tSoLuongTon.Text, out sl) || sl < 0)
+            if (!int.TryParse(tSoLuong.Text, out sl) || sl < 0)
             { MessageBox.Show("Số lượng phải là số nguyên >= 0!"); return; }
 
             // 2.4.6 Đơn giá > 0
             decimal dg;
-            if (!decimal.TryParse(tGiaBan.Text, out dg) || dg <= 0)
+            if (!decimal.TryParse(tDonGia.Text, out dg) || dg <= 0)
             { MessageBox.Show("Đơn giá phải là số nguyên > 0!"); return; }
 
             // >>> SỬA 9: 
-            // 2.4.7 Hợp lệ -> thêm vào CSDL (dùng SqlParameter) và nạp lại DataGridView
+            // 2.4.7 Hợp lệ -> thêm 
             db.ChangeData(
-                "INSERT INTO SanPham VALUES(@ma, @ten, @tg, @nam, @tl, @sl, @dg)",
-                new SqlParameter("@ma", tMaSP.Text.Trim()),
-                new SqlParameter("@ten", tTenSP.Text.Trim()),
-                new SqlParameter("@tg", cMaLoai.SelectedValue),
-                new SqlParameter("@nam", tDonViTinh.Text.Trim()),
-                new SqlParameter("@tl", tSoLuongTon.Text.Trim()),
-                new SqlParameter("@sl", tGiaBan.Text.Trim()),
-                new SqlParameter("@dg", dNgayNhap.Value.Date)
+                "INSERT INTO SanPham VALUES(@ma, @te, @tg, @na, @tl, @sl, @dg)",
+                new SqlParameter("@ma", tSoDH.Text.Trim()),
+                new SqlParameter("@te", dNgayDat.Value.Date),
+                new SqlParameter("@tg", cMaKH.SelectedValue),
+                new SqlParameter("@na", tTenHang.Text.Trim()),
+                new SqlParameter("@tl", tSoLuong.Text.Trim()),
+                new SqlParameter("@sl", tDonGia.Text.Trim()),
+                new SqlParameter("@dg", ckDaThanhToan.Checked)
             );
 
                 //tMaSP.Text.Trim()),
                 //cMaLoai.SelectedValue),
-                //dNgayNhap.Value.Date));
+                //dNgayNhap.Value.Date),
+                //chkDaTT.Checked),
 
             load();
             MessageBox.Show("Thêm thành công!");
@@ -134,8 +139,8 @@ namespace KTHP_LTTQ
 
             // >>> SỬA 10: 
             db.ChangeData(
-                "DELETE FROM SanPham WHERE MaSP = @ma",
-                new SqlParameter("@ma", dgv.CurrentRow.Cells["MaSP"].Value));
+                "DELETE FROM DonHang WHERE SoDH = @ma",
+                new SqlParameter("@ma", dgv.CurrentRow.Cells["SoDH"].Value));
             load();
         }
 
