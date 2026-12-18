@@ -40,16 +40,16 @@
             this.label8 = new System.Windows.Forms.Label();
             this.tdtb = new System.Windows.Forms.TextBox();
             this.tstc = new System.Windows.Forms.TextBox();
-            this.cbns = new System.Windows.Forms.ComboBox();
             this.cblop = new System.Windows.Forms.ComboBox();
             this.label9 = new System.Windows.Forms.Label();
             this.rbnam = new System.Windows.Forms.RadioButton();
             this.rbnu = new System.Windows.Forms.RadioButton();
-            this.button1 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
+            this.bthem = new System.Windows.Forms.Button();
+            this.bxoa = new System.Windows.Forms.Button();
+            this.bthongke = new System.Windows.Forms.Button();
+            this.bthoat = new System.Windows.Forms.Button();
             this.dgv = new System.Windows.Forms.DataGridView();
+            this.dtyns = new System.Windows.Forms.DateTimePicker();
             ((System.ComponentModel.ISupportInitialize)(this.dgv)).BeginInit();
             this.SuspendLayout();
             // 
@@ -154,14 +154,6 @@
             this.tstc.Size = new System.Drawing.Size(300, 26);
             this.tstc.TabIndex = 1;
             // 
-            // cbns
-            // 
-            this.cbns.FormattingEnabled = true;
-            this.cbns.Location = new System.Drawing.Point(135, 189);
-            this.cbns.Name = "cbns";
-            this.cbns.Size = new System.Drawing.Size(300, 28);
-            this.cbns.TabIndex = 2;
-            // 
             // cblop
             // 
             this.cblop.FormattingEnabled = true;
@@ -201,41 +193,45 @@
             this.rbnu.Text = "Nữ";
             this.rbnu.UseVisualStyleBackColor = true;
             // 
-            // button1
+            // bthem
             // 
-            this.button1.Location = new System.Drawing.Point(228, 231);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(75, 30);
-            this.button1.TabIndex = 4;
-            this.button1.Text = "Thêm";
-            this.button1.UseVisualStyleBackColor = true;
+            this.bthem.Location = new System.Drawing.Point(228, 231);
+            this.bthem.Name = "bthem";
+            this.bthem.Size = new System.Drawing.Size(75, 30);
+            this.bthem.TabIndex = 4;
+            this.bthem.Text = "Thêm";
+            this.bthem.UseVisualStyleBackColor = true;
+            this.bthem.Click += new System.EventHandler(this.bthem_Click);
             // 
-            // button2
+            // bxoa
             // 
-            this.button2.Location = new System.Drawing.Point(381, 231);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(75, 30);
-            this.button2.TabIndex = 4;
-            this.button2.Text = "Xóa";
-            this.button2.UseVisualStyleBackColor = true;
+            this.bxoa.Location = new System.Drawing.Point(381, 231);
+            this.bxoa.Name = "bxoa";
+            this.bxoa.Size = new System.Drawing.Size(75, 30);
+            this.bxoa.TabIndex = 4;
+            this.bxoa.Text = "Xóa";
+            this.bxoa.UseVisualStyleBackColor = true;
+            this.bxoa.Click += new System.EventHandler(this.bxoa_Click);
             // 
-            // button3
+            // bthongke
             // 
-            this.button3.Location = new System.Drawing.Point(534, 231);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(75, 30);
-            this.button3.TabIndex = 4;
-            this.button3.Text = "Thống kê";
-            this.button3.UseVisualStyleBackColor = true;
+            this.bthongke.Location = new System.Drawing.Point(534, 231);
+            this.bthongke.Name = "bthongke";
+            this.bthongke.Size = new System.Drawing.Size(101, 30);
+            this.bthongke.TabIndex = 4;
+            this.bthongke.Text = "Thống kê";
+            this.bthongke.UseVisualStyleBackColor = true;
+            this.bthongke.Click += new System.EventHandler(this.bthongke_Click);
             // 
-            // button4
+            // bthoat
             // 
-            this.button4.Location = new System.Drawing.Point(687, 231);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(75, 30);
-            this.button4.TabIndex = 4;
-            this.button4.Text = "Thoát";
-            this.button4.UseVisualStyleBackColor = true;
+            this.bthoat.Location = new System.Drawing.Point(687, 231);
+            this.bthoat.Name = "bthoat";
+            this.bthoat.Size = new System.Drawing.Size(75, 30);
+            this.bthoat.TabIndex = 4;
+            this.bthoat.Text = "Thoát";
+            this.bthoat.UseVisualStyleBackColor = true;
+            this.bthoat.Click += new System.EventHandler(this.bthoat_Click);
             // 
             // dgv
             // 
@@ -244,23 +240,31 @@
             this.dgv.Name = "dgv";
             this.dgv.RowHeadersWidth = 62;
             this.dgv.RowTemplate.Height = 28;
-            this.dgv.Size = new System.Drawing.Size(879, 131);
+            this.dgv.Size = new System.Drawing.Size(879, 287);
             this.dgv.TabIndex = 5;
+            this.dgv.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellClick);
+            // 
+            // dtyns
+            // 
+            this.dtyns.Location = new System.Drawing.Point(136, 183);
+            this.dtyns.Name = "dtyns";
+            this.dtyns.Size = new System.Drawing.Size(299, 26);
+            this.dtyns.TabIndex = 6;
             // 
             // frmQuanLySinhVien
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(978, 444);
+            this.ClientSize = new System.Drawing.Size(978, 600);
+            this.Controls.Add(this.dtyns);
             this.Controls.Add(this.dgv);
-            this.Controls.Add(this.button4);
-            this.Controls.Add(this.button3);
-            this.Controls.Add(this.button2);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.bthoat);
+            this.Controls.Add(this.bthongke);
+            this.Controls.Add(this.bxoa);
+            this.Controls.Add(this.bthem);
             this.Controls.Add(this.rbnu);
             this.Controls.Add(this.rbnam);
             this.Controls.Add(this.cblop);
-            this.Controls.Add(this.cbns);
             this.Controls.Add(this.tstc);
             this.Controls.Add(this.tten);
             this.Controls.Add(this.tdtb);
@@ -276,6 +280,7 @@
             this.Controls.Add(this.label1);
             this.Name = "frmQuanLySinhVien";
             this.Text = "Quản lý sinh viên";
+            this.Load += new System.EventHandler(this.frmQuanLySinhVien_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgv)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -296,15 +301,15 @@
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.TextBox tdtb;
         private System.Windows.Forms.TextBox tstc;
-        private System.Windows.Forms.ComboBox cbns;
         private System.Windows.Forms.ComboBox cblop;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.RadioButton rbnam;
         private System.Windows.Forms.RadioButton rbnu;
-        private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.Button bthem;
+        private System.Windows.Forms.Button bxoa;
+        private System.Windows.Forms.Button bthongke;
+        private System.Windows.Forms.Button bthoat;
         private System.Windows.Forms.DataGridView dgv;
+        private System.Windows.Forms.DateTimePicker dtyns;
     }
 }
