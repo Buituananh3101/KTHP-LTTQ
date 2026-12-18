@@ -51,7 +51,7 @@ namespace KTHP_LTTQ.Classes
         public static decimal TinhGiaTri(int soLuong, decimal donGia)
         {
             decimal giaTri = soLuong * donGia;
-            if (giaTri > 2000000m) giaTri = giaTri * 0.95m;  
+            if (giaTri >= 2000000m) giaTri = giaTri * 0.95m;  
             return giaTri*1.1m;
         }
 
@@ -71,7 +71,7 @@ namespace KTHP_LTTQ.Classes
                         FROM KhachHang k JOIN DonHang d ON k.MaKH = d.MaKH";
             DataTable dt;
             if (ma == "") dt = ReadData(sql + " ORDER BY SoDH");
-            else          dt = ReadData(sql + " WHERE s.MaKH = @ma ORDER BY s.SoDH", new SqlParameter("@ma", ma));
+            else          dt = ReadData(sql + " WHERE k.MaKH = @ma ORDER BY d.SoDH", new SqlParameter("@ma", ma));
 
             dt.Columns.Add("GiaTri", typeof(decimal));
             foreach (DataRow r in dt.Rows)
@@ -87,11 +87,11 @@ namespace KTHP_LTTQ.Classes
         {
             string[] cot = { "SoDH", "NgayDat", "TenKH", "TenHang", "SoLuong", "DonGia", "DaThanhToan", "GiaTri" };
             string[] tieuDe = { "Số ĐH", "Ngày đặt", "Khách hàng", "Tên hàng", "Số lượng", "Đơn giá", "Đã TT", "Thành tiền" };
-            string[] cotTien = { "GiaBan", "GiaTri" };
+            string[] cotTien = { "DonGia", "GiaTri" };
 
             for (int i = 0; i < cot.Length; i++) dgv.Columns[cot[i]].HeaderText = tieuDe[i];
 
-            dgv.Columns["NgayNhap"].DefaultCellStyle.Format = "dd/MM/yyyy";
+            dgv.Columns["NgayDat"].DefaultCellStyle.Format = "dd/MM/yyyy";
 
             foreach (string c in cotTien)
             {
@@ -101,6 +101,8 @@ namespace KTHP_LTTQ.Classes
                 st.Alignment = DataGridViewContentAlignment.MiddleRight; // căn phải
             }
 
+            dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgv.DefaultCellStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 5.5f);
         }
     }
 }

@@ -61,7 +61,7 @@
             // 
             this.cbtl.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbtl.FormattingEnabled = true;
-            this.cbtl.Location = new System.Drawing.Point(125, 65);
+            this.cbtl.Location = new System.Drawing.Point(142, 65);
             this.cbtl.Name = "cbtl";
             this.cbtl.Size = new System.Drawing.Size(250, 28);
             this.cbtl.TabIndex = 1;

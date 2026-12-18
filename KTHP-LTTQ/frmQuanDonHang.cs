@@ -71,7 +71,6 @@ namespace KTHP_LTTQ
             // 2.4.1 trống
             if (tSoDH.Text.Trim() == "" 
                 || tTenHang.Text.Trim() == "" 
-                || tTenHang.Text.Trim() == "" 
                 || tSoLuong.Text.Trim() == "" 
                 || tDonGia.Text.Trim() == "" 
                 || cMaKH.SelectedValue == null
@@ -83,7 +82,11 @@ namespace KTHP_LTTQ
 
             // 2.4.2 dạng "SP" + 4 chữ số
             string ma = tSoDH.Text.Trim();
-            if (ma.Length != 6 || ma[0] != 'S' || ma[1] != 'P' || !ma.Substring(2).All(char.IsDigit))
+            if (ma.Length != 6 
+                || ma[0] != 'D' 
+                || ma[1] != 'H' 
+                || !ma.Substring(2).All(char.IsDigit)
+            )
             { MessageBox.Show("Mã sai dạng"); return; }
 
             // 2.4.3 Mã không trùng
@@ -97,7 +100,7 @@ namespace KTHP_LTTQ
 
             // 2.4.5 Số lượng >= 0
             int sl;
-            if (!int.TryParse(tSoLuong.Text, out sl) || sl < 0)
+            if (!int.TryParse(tSoLuong.Text, out sl) || sl <= 0)
             { MessageBox.Show("Số lượng phải là số nguyên >= 0!"); return; }
 
             // 2.4.6 Đơn giá > 0
@@ -108,7 +111,7 @@ namespace KTHP_LTTQ
             // >>> SỬA 9: 
             // 2.4.7 Hợp lệ -> thêm 
             db.ChangeData(
-                "INSERT INTO SanPham VALUES(@ma, @te, @tg, @na, @tl, @sl, @dg)",
+                "INSERT INTO DonHang VALUES(@ma, @te, @tg, @na, @tl, @sl, @dg)",
                 new SqlParameter("@ma", tSoDH.Text.Trim()),
                 new SqlParameter("@te", dNgayDat.Value.Date),
                 new SqlParameter("@tg", cMaKH.SelectedValue),
@@ -135,7 +138,7 @@ namespace KTHP_LTTQ
             {MessageBox.Show("Vui lòng chọn một dòng cần xóa!");return;}
 
             // 2.5.2 xác nhận trước khi xóa
-            if (MessageBox.Show("Bạn có chắc muốn xóa sách này không?", "Xác nhận",MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            if (MessageBox.Show("Bạn có chắc muốn không?", "Xác nhận",MessageBoxButtons.YesNo) != DialogResult.Yes) return;
 
             // >>> SỬA 10: 
             db.ChangeData(

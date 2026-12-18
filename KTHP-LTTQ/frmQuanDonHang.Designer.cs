@@ -190,7 +190,7 @@
             this.dgv.ReadOnly = true;
             this.dgv.RowHeadersWidth = 62;
             this.dgv.RowTemplate.Height = 28;
-            this.dgv.Size = new System.Drawing.Size(879, 131);
+            this.dgv.Size = new System.Drawing.Size(879, 301);
             this.dgv.TabIndex = 12;
             this.dgv.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellClick);
             // 
@@ -223,7 +223,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(978, 444);
+            this.ClientSize = new System.Drawing.Size(978, 614);
             this.Controls.Add(this.dNgayDat);
             this.Controls.Add(this.ckDaThanhToan);
             this.Controls.Add(this.cMaKH);
