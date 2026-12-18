@@ -119,17 +119,15 @@ namespace KTHP_LTTQ
         {
             // 2.5.1 Yêu cầu chọn một dòng
             if (dgv.CurrentRow == null || dgv.CurrentRow.IsNewRow)
-            {
-                MessageBox.Show("Vui lòng chọn một dòng cần xóa!");
-                return;
-            }
+            {MessageBox.Show("Vui lòng chọn một dòng cần xóa!");return;}
 
             // 2.5.2 Hỏi xác nhận Yes/No trước khi xóa
-            if (MessageBox.Show("Bạn có chắc muốn xóa sinh viên này không?", "Xác nhận",
-                                MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            if (MessageBox.Show("Bạn có chắc muốn xóa sinh viên này không?", "Xác nhận",MessageBoxButtons.YesNo) != DialogResult.Yes) return;
 
-            db.ChangeData("DELETE FROM SinhVien WHERE MaSV = @ma",
+            db.ChangeData(
+                "DELETE FROM SinhVien WHERE MaSV = @ma",
                 new SqlParameter("@ma", dgv.CurrentRow.Cells["MaSV"].Value));
+
             LoadSV();
         }
 
@@ -144,8 +142,7 @@ namespace KTHP_LTTQ
         private void bthoat_Click(object sender, EventArgs e)
         {
             // 2.5.4 Hỏi "Bạn có muốn thoát không?" (Yes/No)
-            if (MessageBox.Show("Bạn có muốn thoát không?", "Xác nhận",
-                                MessageBoxButtons.YesNo) == DialogResult.Yes) Close();
+            if (MessageBox.Show("Bạn có muốn thoát không?", "Xác nhận",MessageBoxButtons.YesNo) == DialogResult.Yes) Close();
         }
     }
 }
