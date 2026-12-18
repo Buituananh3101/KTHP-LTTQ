@@ -69,10 +69,10 @@ namespace KTHP_LTTQ.Classes
                                 NgayVao,
                                 NgayRa,
                                 CoBHYT
-                          from BenhNhan b join Khoa k on b.MaKhoa=k.MaKhoa k.MaKhoa=b.MaKhoa";
+                          from BenhNhan b join Khoa k on k.MaKhoa=b.MaKhoa";
             DataTable dt;
             if (ma == "") dt = ReadData(sql + " ORDER BY MaBN");
-            else dt = ReadData(sql + " WHERE k.MaKhoa = @ma ORDER BY d.MaBN", new SqlParameter("@ma", ma));
+            else dt = ReadData(sql + " WHERE k.MaKhoa = @ma ORDER BY b.MaBN", new SqlParameter("@ma", ma));
 
             dt.Columns.Add("GiaTri", typeof(decimal));
             foreach (DataRow r in dt.Rows)

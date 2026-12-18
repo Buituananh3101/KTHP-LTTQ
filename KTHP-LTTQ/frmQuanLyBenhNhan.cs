@@ -112,8 +112,8 @@ namespace KTHP_LTTQ
             // >>> SỬA 9: 
             // 2.4.7 Hợp lệ -> thêm 
             db.ChangeData(
-                "INSERT INTO DonHang VALUES(@ma, @te, @tg, @na, @tl, @sl, @dg)",
-                new SqlParameter("@ma", tMaSP.Text.Trim()),
+                "INSERT INTO BenhNhan VALUES(@ma, @te, @tg, @na, @tl, @sl, @dg)",
+                new SqlParameter("@ma", tMaBN.Text.Trim()),
                 new SqlParameter("@te", tHoTen.Text.Trim()),
                 new SqlParameter("@tg", tNamSinh.Text.Trim()),
                 new SqlParameter("@na", cMaKhoa.SelectedValue),
