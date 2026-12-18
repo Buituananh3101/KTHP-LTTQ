@@ -80,44 +80,29 @@ namespace KTHP_LTTQ
                 return;
             }
 
-            // 2.4.2 Mã sách có dạng "S" + n chữ số
+            // 2.4.2 Mã sách có dạng "SP" + 3 chữ số
             string ma = tMaSP.Text.Trim();
             if (ma.Length != 5 || ma[0] != 'S' || ma[1] != 'P' || !ma.Substring(2).All(char.IsDigit))
-            {
-                MessageBox.Show("Mã sai dạng");
-                return;
-            }
+            { MessageBox.Show("Mã sai dạng"); return; }
 
-            //// 2.4.3 Mã sách không trùng (ma đã đúng dạng S + 4 chữ số nên ghép chuỗi an toàn)
-            //if (db.ReadData($"SELECT MaSach FROM Sach WHERE MaSach = '{ma}'").Rows.Count > 0)
-            //{
-            //    MessageBox.Show("Mã sách đã tồn tại!");
-            //    return;
-            //}
+            // 2.4.3 Mã sách không trùng
+            if (db.ReadData($"SELECT MaSach FROM Sach WHERE MaSach = '{ma}'").Rows.Count > 0)
+            { MessageBox.Show("Mã sách đã tồn tại!"); return; }
 
-            //// 2.4.4 Năm xuất bản từ 1900 đến năm hiện tại
-            //int nam;
-            //if (!int.TryParse(tDonViTinh.Text, out nam) || nam < 1900 || nam > DateTime.Now.Year)
-            //{
-            //    MessageBox.Show("Năm xuất bản phải là số từ 1900 đến " + DateTime.Now.Year + "!");
-            //    return;
-            //}
+            // 2.4.4 Năm xuất bản từ 1900 đến năm hiện tại
+            int nam;
+            if (!int.TryParse(tDonViTinh.Text, out nam) || nam < 1900 || nam > DateTime.Now.Year)
+            { MessageBox.Show("Năm xuất bản phải là số từ 1900 đến " + DateTime.Now.Year + "!"); return; }
 
             // 2.4.5 Số lượng >= 0
             int sl;
             if (!int.TryParse(tSoLuongTon.Text, out sl) || sl < 0)
-            {
-                MessageBox.Show("Số lượng phải là số nguyên >= 0!");
-                return;
-            }
+            { MessageBox.Show("Số lượng phải là số nguyên >= 0!"); return; }
 
             // 2.4.6 Đơn giá > 0
             decimal dg;
             if (!decimal.TryParse(tGiaBan.Text, out dg) || dg <= 0)
-            {
-                MessageBox.Show("Đơn giá phải là số nguyên > 0!");
-                return;
-            }
+            { MessageBox.Show("Đơn giá phải là số nguyên > 0!"); return; }
 
             // >>> SỬA 9: tên bảng và các SqlParameter của câu INSERT (đúng thứ tự cột trong bảng)
             // 2.4.7 Hợp lệ -> thêm vào CSDL (dùng SqlParameter) và nạp lại DataGridView
