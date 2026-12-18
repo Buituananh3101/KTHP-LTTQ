@@ -75,10 +75,7 @@ namespace KTHP_LTTQ
                 || tGiaBan.Text.Trim() == "" 
                 || tSoLuongTon.Text.Trim() == "" 
                 || cMaLoai.SelectedValue == null)
-            {
-                MessageBox.Show("Vui lòng nhập đầy đủ thông tin, không để trống ô nào!");
-                return;
-            }
+            {MessageBox.Show("Vui lòng nhập đầy đủ thông tin, không để trống ô nào!");return;}
 
             // 2.4.2 Mã sách có dạng "SP" + 3 chữ số
             string ma = tMaSP.Text.Trim();
