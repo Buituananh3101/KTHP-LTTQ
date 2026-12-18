@@ -16,25 +16,9 @@ namespace KTHP_LTTQ.Classes
         string strConnect = "Data Source=localhost\\SQLEXPRESS; Database=LTTQ_De04_QLThuVien; Integrated Security=true";
         SqlConnection sqlConnection = null;
 
-        void openConnect()
-        {
-            sqlConnection = new SqlConnection(strConnect);
-            if (sqlConnection.State != ConnectionState.Open)
-            {
-                sqlConnection.Open();
-            }
-        }
+        void openConnect() { sqlConnection = new SqlConnection(strConnect); if (sqlConnection.State != ConnectionState.Open) sqlConnection.Open(); }
+        void closeConnect() { if (sqlConnection.State != ConnectionState.Closed) { sqlConnection.Close(); sqlConnection.Dispose(); } }
 
-        void closeConnect()
-        {
-            if (sqlConnection.State != ConnectionState.Closed)
-            {
-                sqlConnection.Close();
-                sqlConnection.Dispose();
-            }
-        }
-
-        // Đọc dữ liệu, có thể truyền SqlParameter (không truyền cũng được)   [GIỮ NGUYÊN giữa các đề]
         public DataTable ReadData(string sqlSelect, params SqlParameter[] parameters)
         {
             openConnect();
@@ -49,7 +33,6 @@ namespace KTHP_LTTQ.Classes
             return tblMatHang;
         }
 
-        // Thêm / sửa / xóa, có thể truyền SqlParameter (không truyền cũng được)   [GIỮ NGUYÊN giữa các đề]
         public void ChangeData(string sql, params SqlParameter[] parameters)
         {
             openConnect();

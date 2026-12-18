@@ -19,25 +19,25 @@ namespace KTHP_LTTQ
         // ---------- 2.3 Khi Form hiển thị ----------
         private void frmQuanLySach_Load(object sender, EventArgs e)
         {
-            // Yêu cầu chung: gán phím tắt bằng ký tự & trong Text
-            bthem.Text = "&Thêm";            // Alt+T
-            bxoa.Text = "&Xóa";              // Alt+X
-            bthongke.Text = "Thống &kê";     // Alt+K
-            bthoat.Text = "T&hoát";          // Alt+H
+            // gán phím tắt 
+            bthem.Text = "&Thêm";           
+            bxoa.Text = "&Xóa";              
+            bthongke.Text = "Thống &kê";     
+            bthoat.Text = "T&hoát";          
 
-            // >>> SỬA 5: nguồn dữ liệu ComboBox (tên bảng TheLoai, cột hiển thị TenTL, cột giá trị MaTL)
-            // 2.3 ComboBox "Thể loại" lấy dữ liệu từ bảng TheLoai
+            // >>> SỬA 5: 
+            // 2.3 ComboBox 
             cMaLoai.DisplayMember = "TenLoai";
             cMaLoai.ValueMember = "MaLoai";
             cMaLoai.DataSource = db.ReadData("SELECT * FROM LoaiSP");
 
-            // 2.3 DataGridView hiển thị danh sách sách
+            // 2.3 dgv
             load();
         }
 
-        // 2.3 Nạp DataGridView, cột "Thể loại" hiển thị tên thể loại (JOIN trong ReadSach)
-        // 3.2 Có thêm cột "Giá trị" (tính bằng TinhGiaTri), định dạng + căn phải trong DinhDangBang
-        // >>> SỬA 6: đổi tên hàm ReadSach nếu bạn đã đổi ở DataProcessing (SỬA 3)
+        // 2.3 Nạp dgv
+        // 3.2 Thêm cột Giá trị
+        // >>> SỬA 6: 
         void load()
         {
             dgv.DataSource = db.Read();
@@ -45,7 +45,7 @@ namespace KTHP_LTTQ
         }
 
         // 2.3 Chọn một dòng trên DataGridView -> hiển thị lên các ô nhập
-        // >>> SỬA 7: các dòng gán dữ liệu của dòng đang chọn lên ô nhập (tên cột trong r["..."], tên ô nhập)
+        // >>> SỬA 7: 
         private void dgv_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             var r = dgv.CurrentRow?.DataBoundItem as DataRowView;
@@ -67,8 +67,8 @@ namespace KTHP_LTTQ
         // ---------- 2.4 Nút Thêm (Alt+T) ----------
         private void bthem_Click(object sender, EventArgs e)
         {
-            // >>> SỬA 8: các bước kiểm tra 2.4.1 -> 2.4.6 theo yêu cầu của đề (tên ô nhập, điều kiện, câu thông báo)
-            // 2.4.1 Kiểm tra không để trống các ô
+            // >>> SỬA 8:
+            // 2.4.1 trống
             if (tMaSP.Text.Trim() == "" 
                 || tTenSP.Text.Trim() == "" 
                 || tDonViTinh.Text.Trim() == "" 
@@ -77,7 +77,7 @@ namespace KTHP_LTTQ
                 || cMaLoai.SelectedValue == null)
             {MessageBox.Show("Vui lòng nhập đầy đủ thông tin, không để trống ô nào!");return;}
 
-            // 2.4.2 Mã sách có dạng "SP" + 3 chữ số
+            // 2.4.2 dạng "SP" + 3 chữ số
             string ma = tMaSP.Text.Trim();
             if (ma.Length != 5 || ma[0] != 'S' || ma[1] != 'P' || !ma.Substring(2).All(char.IsDigit))
             { MessageBox.Show("Mã sai dạng"); return; }
@@ -101,7 +101,7 @@ namespace KTHP_LTTQ
             if (!decimal.TryParse(tGiaBan.Text, out dg) || dg <= 0)
             { MessageBox.Show("Đơn giá phải là số nguyên > 0!"); return; }
 
-            // >>> SỬA 9: tên bảng và các SqlParameter của câu INSERT (đúng thứ tự cột trong bảng)
+            // >>> SỬA 9: 
             // 2.4.7 Hợp lệ -> thêm vào CSDL (dùng SqlParameter) và nạp lại DataGridView
             db.ChangeData(
                 "INSERT INTO SanPham VALUES(@ma, @ten, @tg, @nam, @tl, @sl, @dg)",
@@ -111,7 +111,8 @@ namespace KTHP_LTTQ
                 new SqlParameter("@nam", tDonViTinh.Text.Trim()),
                 new SqlParameter("@tl", tSoLuongTon.Text.Trim()),
                 new SqlParameter("@sl", tGiaBan.Text.Trim()),
-                new SqlParameter("@dg", dNgayNhap.Value.Date));
+                new SqlParameter("@dg", dNgayNhap.Value.Date)
+            );
 
                 //tMaSP.Text.Trim()),
                 //cMaLoai.SelectedValue),
@@ -124,32 +125,32 @@ namespace KTHP_LTTQ
         // ---------- 2.5 Nút Xóa (Alt+X) ----------
         private void bxoa_Click(object sender, EventArgs e)
         {
-            // 2.5.1 Yêu cầu chọn một dòng
+            // 2.5.1 chọn một dòng
             if (dgv.CurrentRow == null || dgv.CurrentRow.IsNewRow)
             {MessageBox.Show("Vui lòng chọn một dòng cần xóa!");return;}
 
-            // 2.5.2 Hỏi xác nhận Yes/No trước khi xóa
+            // 2.5.2 xác nhận trước khi xóa
             if (MessageBox.Show("Bạn có chắc muốn xóa sách này không?", "Xác nhận",MessageBoxButtons.YesNo) != DialogResult.Yes) return;
 
-            // >>> SỬA 10: tên bảng, cột khóa chính (MaSach) trong câu DELETE
+            // >>> SỬA 10: 
             db.ChangeData(
                 "DELETE FROM SanPham WHERE MaSP = @ma",
                 new SqlParameter("@ma", dgv.CurrentRow.Cells["MaSP"].Value));
             load();
         }
 
-        // ---------- 2.5 Nút Thống kê (Alt+K) ----------
+        // 2.5
         private void bthongke_Click(object sender, EventArgs e)
         {
-            // 2.5.3 Mở Form 2 bằng ShowDialog
+            // 2.5.3
             new frmThongKe().ShowDialog();
         }
 
-        // ---------- 2.5 Nút Thoát (Alt+H) ----------
+        // 2.5
         private void bthoat_Click(object sender, EventArgs e)
         {
-            // 2.5.4 Hỏi "Bạn có muốn thoát không?" (Yes/No)
-            if (MessageBox.Show("Bạn có muốn thoát không?", "Xác nhận",MessageBoxButtons.YesNo) == DialogResult.Yes) Close();
+            // 2.5.4
+            if (MessageBox.Show("Bạn có muốn thoát không?", "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes) Close();
         }
     }
 }

@@ -21,12 +21,12 @@ namespace KTHP_LTTQ
         // ---------- 4.1 Khi Form hiển thị ----------
         private void frmThongKe_Load(object sender, EventArgs e)
         {
-            // Yêu cầu chung: phím tắt bằng ký tự &
-            btimkiem.Text = "&Tìm kiếm";        // Alt+T
-            bxuat.Text = "&Xuất báo cáo";       // Alt+X
-            bdong.Text = "Đó&ng";               // Alt+N
+            // phím tắt
+            btimkiem.Text = "&Tìm kiếm";     
+            bxuat.Text = "&Xuất báo cáo";     
+            bdong.Text = "Đó&ng";           
 
-            // >>> SỬA 11: nguồn ComboBox (bảng TheLoai, cột MaTL, TenTL) - giống SỬA 5 ở Form 1
+            // >>> SỬA 11: 
             // 4.1 ComboBox: thêm mục "Tất cả" ở đầu danh sách và chọn sẵn
             DataTable dtTL = db.ReadData("SELECT * FROM LoaiSP");
             DataRow tatCa = dtTL.NewRow();
@@ -39,7 +39,7 @@ namespace KTHP_LTTQ
             cbtl.DataSource = dtTL;
             cbtl.SelectedIndex = 0;
 
-            // 4.1 DataGridView hiển thị toàn bộ sách
+            // 4.1 dgv
             HienThi("");
         }
 
@@ -47,12 +47,12 @@ namespace KTHP_LTTQ
         // Trả về số dòng tìm được
         int HienThi(string ma)
         {
-            // >>> SỬA 12: tên hàm ReadSach (SỬA 3), cột "GiaTri" cần cộng tổng, và chữ "Số sách" / "Tổng giá trị" ở dưới
+            // >>> SỬA 12: 
             DataTable dt = db.Read(ma);
             dgv.DataSource = dt;
             DataProcessing.DinhDangBang(dgv);   // 3.2 cột Giá trị cũng có ở Form 2
 
-            // 4.3 Thống kê theo kết quả đang hiển thị: số sách + tổng giá trị
+            // 4.3 Thống kê số sách + tổng giá trị
             decimal tong = 0;
             foreach (DataRow r in dt.Rows) tong += (decimal)r["GiaTri"];
             lsosv.Text = "Số sản phẩm: " + dt.Rows.Count;
@@ -68,8 +68,7 @@ namespace KTHP_LTTQ
             theLoaiDangLoc = cbtl.Text;
 
             // hiển thị các sách thuộc thể loại đã chọn
-            if (HienThi(maTL) == 0)
-                MessageBox.Show("Không tìm thấy dữ liệu");
+            if (HienThi(maTL) == 0) MessageBox.Show("Không tìm thấy dữ liệu");
         }
 
         // ---------- 4.3 Nút Đóng (Alt+N) ----------
@@ -84,10 +83,7 @@ namespace KTHP_LTTQ
             // 5.1 Không có dữ liệu thì thông báo
             DataTable dt = dgv.DataSource as DataTable;
             if (dt == null || dt.Rows.Count == 0)
-            {
-                MessageBox.Show("Không có dữ liệu để xuất báo cáo!");
-                return;
-            }
+            {MessageBox.Show("Không có dữ liệu để xuất báo cáo!");return;}
 
             // >>> SỬA 13: khối cấu hình báo cáo (tiêu đề, tên cột, tiêu đề cột, độ rộng, cột tiền, cột tổng)
             BaoCao bc = new BaoCao();

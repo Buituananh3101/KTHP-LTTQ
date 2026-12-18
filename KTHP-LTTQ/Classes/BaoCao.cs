@@ -44,8 +44,7 @@ namespace KTHP_LTTQ.Classes
                 xem.ShowDialog();
             }
 
-            if (MessageBox.Show("Bạn có muốn lưu báo cáo ra file PDF không?", "Xuất báo cáo",
-                                MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            if (MessageBox.Show("Bạn có muốn lưu báo cáo ra file PDF không?", "Xuất báo cáo",MessageBoxButtons.YesNo) != DialogResult.Yes) return;
 
             using (SaveFileDialog sfd = new SaveFileDialog())
             {
@@ -57,10 +56,7 @@ namespace KTHP_LTTQ.Classes
                 pd.PrinterSettings.PrintToFile = true;
                 pd.PrinterSettings.PrintFileName = sfd.FileName;
                 if (!pd.PrinterSettings.IsValid)
-                {
-                    MessageBox.Show("Máy chưa có máy in \"Microsoft Print to PDF\"!");
-                    return;
-                }
+                {MessageBox.Show("Máy chưa có máy in \"Microsoft Print to PDF\"!");return;}
                 pd.Print();
                 MessageBox.Show("Đã xuất báo cáo: " + sfd.FileName);
             }
