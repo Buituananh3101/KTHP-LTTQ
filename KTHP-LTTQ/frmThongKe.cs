@@ -95,7 +95,7 @@ namespace KTHP_LTTQ
             bc.Dt = dt;
             bc.Cot = new string[] { "SoDH", "NgayDat", "TenHang", "SoLuong", "DonGia", "DaThanhToan", "GiaTri" };
             bc.TieuDeCot = new string[] { "Số ĐH", "Ngày đặt", "Tên hàng", "Số lượng", "Đơn giá", "Đã TT", "Thành tiền" };
-            bc.RongCot = new float[] { 65, 75, 160, 55, 70, 55, 95 };
+            bc.RongCot = new float[] { 95, 95, 160, 75, 75, 75, 95 };
             bc.CotSo = new string[] { "SoLuong", "DonGia", "GiaTri" };
             bc.CotTong = "GiaTri";
 

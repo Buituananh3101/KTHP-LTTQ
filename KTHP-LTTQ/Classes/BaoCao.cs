@@ -22,7 +22,7 @@ namespace KTHP_LTTQ.Classes
 
         // ----- Nội bộ -----
         const int DONG_MOI_TRANG = 25;
-        const float RONG_STT = 35;
+        const float RONG_STT = 45;
         CultureInfo vn = new CultureInfo("vi-VN");
         Font fTD = new Font("Arial", 16, FontStyle.Bold);
         Font fB = new Font("Arial", 10);
