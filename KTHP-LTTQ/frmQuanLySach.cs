@@ -72,10 +72,9 @@ namespace KTHP_LTTQ
             if (tMaSP.Text.Trim() == "" 
                 || tTenSP.Text.Trim() == "" 
                 || tDonViTinh.Text.Trim() == "" 
-               
                 || tGiaBan.Text.Trim() == "" 
-                || tSoLuongTon.Text.Trim() == "" ||
-                cMaLoai.SelectedValue == null)
+                || tSoLuongTon.Text.Trim() == "" 
+                || cMaLoai.SelectedValue == null)
             {
                 MessageBox.Show("Vui lòng nhập đầy đủ thông tin, không để trống ô nào!");
                 return;
