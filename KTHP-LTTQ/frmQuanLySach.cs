@@ -152,7 +152,8 @@ namespace KTHP_LTTQ
                                 MessageBoxButtons.YesNo) != DialogResult.Yes) return;
 
             // >>> SỬA 10: tên bảng, cột khóa chính (MaSach) trong câu DELETE
-            db.ChangeData("DELETE FROM Sach WHERE MaSach = @ma",
+            db.ChangeData(
+                "DELETE FROM Sach WHERE MaSach = @ma",
                 new SqlParameter("@ma", dgv.CurrentRow.Cells["MaSach"].Value));
             LoadSach();
         }
@@ -168,8 +169,7 @@ namespace KTHP_LTTQ
         private void bthoat_Click(object sender, EventArgs e)
         {
             // 2.5.4 Hỏi "Bạn có muốn thoát không?" (Yes/No)
-            if (MessageBox.Show("Bạn có muốn thoát không?", "Xác nhận",
-                                MessageBoxButtons.YesNo) == DialogResult.Yes) Close();
+            if (MessageBox.Show("Bạn có muốn thoát không?", "Xác nhận",MessageBoxButtons.YesNo) == DialogResult.Yes) Close();
         }
     }
 }
