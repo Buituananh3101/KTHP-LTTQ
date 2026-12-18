@@ -34,6 +34,7 @@ namespace KTHP_LTTQ
             bxuat.Text = "&Xuất báo cáo";       // Alt+X
             bdong.Text = "Đó&ng";               // Alt+N
 
+            // >>> SỬA 11: nguồn ComboBox (bảng TheLoai, cột MaTL, TenTL) - giống SỬA 5 ở Form 1
             // 4.1 ComboBox: thêm mục "Tất cả" ở đầu danh sách và chọn sẵn
             DataTable dtTL = db.ReadData("SELECT * FROM TheLoai");
             DataRow tatCa = dtTL.NewRow();
@@ -54,6 +55,7 @@ namespace KTHP_LTTQ
         // Trả về số dòng tìm được
         int HienThi(string maTL)
         {
+            // >>> SỬA 12: tên hàm ReadSach (SỬA 3), cột "GiaTri" cần cộng tổng, và chữ "Số sách" / "Tổng giá trị" ở dưới
             DataTable dt = db.ReadSach(maTL);
             dgv.DataSource = dt;
             DataProcessing.DinhDangBang(dgv);   // 3.2 cột Giá trị cũng có ở Form 2
@@ -95,7 +97,7 @@ namespace KTHP_LTTQ
                 return;
             }
 
-            // >>> SỬA khi đổi đề: chỉ cần sửa khối cấu hình này
+            // >>> SỬA 13: khối cấu hình báo cáo (tiêu đề, tên cột, tiêu đề cột, độ rộng, cột tiền, cột tổng)
             BaoCao bc = new BaoCao();
             bc.TieuDeTrai = "THƯ VIỆN TRUNG TÂM";
             bc.TieuDe = "THỐNG KÊ GIÁ TRỊ SÁCH";

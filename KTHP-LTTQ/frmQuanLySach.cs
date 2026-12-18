@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
-using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 using KTHP_LTTQ.Classes;
@@ -35,6 +34,7 @@ namespace KTHP_LTTQ
             bthongke.Text = "Thống &kê";     // Alt+K
             bthoat.Text = "T&hoát";          // Alt+H
 
+            // >>> SỬA 5: nguồn dữ liệu ComboBox (tên bảng TheLoai, cột hiển thị TenTL, cột giá trị MaTL)
             // 2.3 ComboBox "Thể loại" lấy dữ liệu từ bảng TheLoai
             cbtl.DisplayMember = "TenTL";
             cbtl.ValueMember = "MaTL";
@@ -46,6 +46,7 @@ namespace KTHP_LTTQ
 
         // 2.3 Nạp DataGridView, cột "Thể loại" hiển thị tên thể loại (JOIN trong ReadSach)
         // 3.2 Có thêm cột "Giá trị" (tính bằng TinhGiaTri), định dạng + căn phải trong DinhDangBang
+        // >>> SỬA 6: đổi tên hàm ReadSach nếu bạn đã đổi ở DataProcessing (SỬA 3)
         void LoadSach()
         {
             dgv.DataSource = db.ReadSach();
@@ -53,6 +54,7 @@ namespace KTHP_LTTQ
         }
 
         // 2.3 Chọn một dòng trên DataGridView -> hiển thị lên các ô nhập
+        // >>> SỬA 7: các dòng gán dữ liệu của dòng đang chọn lên ô nhập (tên cột trong r["..."], tên ô nhập)
         private void dgv_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             var r = dgv.CurrentRow?.DataBoundItem as DataRowView;
@@ -62,7 +64,7 @@ namespace KTHP_LTTQ
             ttensach.Text = r["TenSach"].ToString();
             ttacgia.Text = r["TacGia"].ToString();
             tnamxb.Text = r["NamXB"].ToString();
-            cbtl.SelectedIndex = cbtl.FindStringExact(r["TenTL"].ToString());
+            cbtl.Text = r["TenTL"].ToString();
             tsl.Text = r["SoLuong"].ToString();
             tdg.Text = r["DonGia"].ToString();
         }
@@ -70,6 +72,7 @@ namespace KTHP_LTTQ
         // ---------- 2.4 Nút Thêm (Alt+T) ----------
         private void bthem_Click(object sender, EventArgs e)
         {
+            // >>> SỬA 8: các bước kiểm tra 2.4.1 -> 2.4.6 theo yêu cầu của đề (tên ô nhập, điều kiện, câu thông báo)
             // 2.4.1 Kiểm tra không để trống các ô
             if (tmasach.Text.Trim() == "" || ttensach.Text.Trim() == "" || ttacgia.Text.Trim() == "" ||
                 tnamxb.Text.Trim() == "" || tsl.Text.Trim() == "" || tdg.Text.Trim() == "" ||
@@ -96,8 +99,7 @@ namespace KTHP_LTTQ
 
             // 2.4.4 Năm xuất bản từ 1900 đến năm hiện tại
             int nam;
-            if (!int.TryParse(tnamxb.Text.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out nam)
-                || nam < 1900 || nam > DateTime.Now.Year)
+            if (!int.TryParse(tnamxb.Text, out nam) || nam < 1900 || nam > DateTime.Now.Year)
             {
                 MessageBox.Show("Năm xuất bản phải là số từ 1900 đến " + DateTime.Now.Year + "!");
                 return;
@@ -105,7 +107,7 @@ namespace KTHP_LTTQ
 
             // 2.4.5 Số lượng >= 0
             int sl;
-            if (!int.TryParse(tsl.Text.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out sl) || sl < 0)
+            if (!int.TryParse(tsl.Text, out sl) || sl < 0)
             {
                 MessageBox.Show("Số lượng phải là số nguyên >= 0!");
                 return;
@@ -113,12 +115,13 @@ namespace KTHP_LTTQ
 
             // 2.4.6 Đơn giá > 0
             decimal dg;
-            if (!decimal.TryParse(tdg.Text.Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out dg) || dg <= 0)
+            if (!decimal.TryParse(tdg.Text, out dg) || dg <= 0)
             {
                 MessageBox.Show("Đơn giá phải là số nguyên > 0!");
                 return;
             }
 
+            // >>> SỬA 9: tên bảng và các SqlParameter của câu INSERT (đúng thứ tự cột trong bảng)
             // 2.4.7 Hợp lệ -> thêm vào CSDL (dùng SqlParameter) và nạp lại DataGridView
             db.ChangeData(
                 "INSERT INTO Sach VALUES(@ma, @ten, @tg, @nam, @tl, @sl, @dg)",
@@ -148,6 +151,7 @@ namespace KTHP_LTTQ
             if (MessageBox.Show("Bạn có chắc muốn xóa sách này không?", "Xác nhận",
                                 MessageBoxButtons.YesNo) != DialogResult.Yes) return;
 
+            // >>> SỬA 10: tên bảng, cột khóa chính (MaSach) trong câu DELETE
             db.ChangeData("DELETE FROM Sach WHERE MaSach = @ma",
                 new SqlParameter("@ma", dgv.CurrentRow.Cells["MaSach"].Value));
             LoadSach();
