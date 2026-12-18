@@ -126,14 +126,10 @@ namespace KTHP_LTTQ
         {
             // 2.5.1 Yêu cầu chọn một dòng
             if (dgv.CurrentRow == null || dgv.CurrentRow.IsNewRow)
-            {
-                MessageBox.Show("Vui lòng chọn một dòng cần xóa!");
-                return;
-            }
+            {MessageBox.Show("Vui lòng chọn một dòng cần xóa!");return;}
 
             // 2.5.2 Hỏi xác nhận Yes/No trước khi xóa
-            if (MessageBox.Show("Bạn có chắc muốn xóa sách này không?", "Xác nhận",
-                                MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            if (MessageBox.Show("Bạn có chắc muốn xóa sách này không?", "Xác nhận",MessageBoxButtons.YesNo) != DialogResult.Yes) return;
 
             // >>> SỬA 10: tên bảng, cột khóa chính (MaSach) trong câu DELETE
             db.ChangeData(
