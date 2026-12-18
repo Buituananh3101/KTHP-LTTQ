@@ -85,7 +85,7 @@ namespace KTHP_LTTQ
             if (dt == null || dt.Rows.Count == 0)
             {MessageBox.Show("Không có dữ liệu để xuất báo cáo!");return;}
 
-            // >>> SỬA 13: khối cấu hình báo cáo (tiêu đề, tên cột, tiêu đề cột, độ rộng, cột tiền, cột tổng)
+            // >>> SỬA 13:
             BaoCao bc = new BaoCao();
             bc.TieuDeTrai = "CỬA HÀNG ĐIỆN MÁY MINH KHANG";
             bc.TieuDe = "BÁO CÁO GIÁ TRỊ TỒN KHO";
