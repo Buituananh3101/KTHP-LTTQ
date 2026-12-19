@@ -18,7 +18,7 @@
         private void InitializeComponent()
         {
             this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
+            this.xxx = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.cbtl = new System.Windows.Forms.ComboBox();
             this.btimkiem = new System.Windows.Forms.Button();
@@ -39,14 +39,14 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Điều kiện tìm kiếm";
             // 
-            // label2
+            // xxx
             // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(29, 68);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(46, 20);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "Khoa";
+            this.xxx.AutoSize = true;
+            this.xxx.Location = new System.Drawing.Point(29, 68);
+            this.xxx.Name = "xxx";
+            this.xxx.Size = new System.Drawing.Size(48, 20);
+            this.xxx.TabIndex = 0;
+            this.xxx.Text = "Hãng";
             // 
             // label3
             // 
@@ -114,18 +114,18 @@
             this.lsosv.AutoSize = true;
             this.lsosv.Location = new System.Drawing.Point(46, 395);
             this.lsosv.Name = "lsosv";
-            this.lsosv.Size = new System.Drawing.Size(122, 20);
+            this.lsosv.Size = new System.Drawing.Size(130, 20);
             this.lsosv.TabIndex = 6;
-            this.lsosv.Text = "Số bệnh nhân 0";
+            this.lsosv.Text = "Số chuyến bay: 0";
             // 
             // ltonghb
             // 
             this.ltonghb.AutoSize = true;
             this.ltonghb.Location = new System.Drawing.Point(400, 395);
             this.ltonghb.Name = "ltonghb";
-            this.ltonghb.Size = new System.Drawing.Size(115, 20);
+            this.ltonghb.Size = new System.Drawing.Size(134, 20);
             this.ltonghb.TabIndex = 7;
-            this.ltonghb.Text = "Tổng viện phí 0";
+            this.ltonghb.Text = "Tổng doanh thu:0";
             // 
             // frmThongKe
             // 
@@ -140,7 +140,7 @@
             this.Controls.Add(this.btimkiem);
             this.Controls.Add(this.cbtl);
             this.Controls.Add(this.label3);
-            this.Controls.Add(this.label2);
+            this.Controls.Add(this.xxx);
             this.Controls.Add(this.label1);
             this.Name = "frmThongKe";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
@@ -155,7 +155,7 @@
         #endregion
 
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label xxx;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.ComboBox cbtl;
         private System.Windows.Forms.Button btimkiem;

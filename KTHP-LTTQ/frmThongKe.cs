@@ -28,14 +28,14 @@ namespace KTHP_LTTQ
 
             // >>> SỬA 11: 
             // 4.1 ComboBox: thêm mục "Tất cả" ở đầu danh sách và chọn sẵn
-            DataTable dt = db.ReadData("SELECT * FROM Khoa");
+            DataTable dt = db.ReadData("SELECT * FROM HangHangKhong");
             DataRow tatCa = dt.NewRow();
-            tatCa["MaKhoa"] = "";
-            tatCa["TenKhoa"] = "Tất cả";
+            tatCa["MaHang"] = "";
+            tatCa["TenHang"] = "Tất cả";
             dt.Rows.InsertAt(tatCa, 0);
 
-            cbtl.ValueMember = "MaKhoa";
-            cbtl.DisplayMember = "TenKhoa";
+            cbtl.ValueMember = "MaHang";
+            cbtl.DisplayMember = "TenHang";
             cbtl.DataSource = dt;
             cbtl.SelectedIndex = 0;
 
@@ -56,8 +56,8 @@ namespace KTHP_LTTQ
             // 4.3 Thống kê số sách + tổng giá trị
             decimal tong = 0;
             foreach (DataRow r in dt.Rows) tong += (decimal)r["GiaTri"];
-            lsosv.Text = "Số bệnh nhân: " + dt.Rows.Count;
-            ltonghb.Text = "Tổng viện phí: " + tong.ToString("N0", vn);
+            lsosv.Text = "Số chuyến bay: " + dt.Rows.Count;
+            ltonghb.Text = "Tổng doanh thu: " + tong.ToString("N0", vn);
 
             return dt.Rows.Count;
         }
@@ -89,14 +89,14 @@ namespace KTHP_LTTQ
             // >>> SỬA 13:
             BaoCao bc = new BaoCao();
 
-            bc.TieuDeTrai = "BỆNH VIỆN ĐA KHOA TÂM AN";
-            bc.TieuDe = "BẢNG KÊ VIỆN PHÍ NỘI TRÚ";
-            bc.DongLoc = "Khoa: " + theLoaiDangLoc;
+            bc.TieuDeTrai = "CẢNG HÀNG KHÔNG QUỐC TẾ NỘI BÀI";
+            bc.TieuDe = "BÁO CÁO DOANH THU CHUYẾN BAY";
+            bc.DongLoc = "Hãng: " + theLoaiDangLoc;
             bc.Dt = dt;
-            bc.Cot = new string[] { "MaBN", "HoTen", "NamSinh", "NgayVao", "NgayRa", "CoBHYT", "GiaTri" };
-            bc.TieuDeCot = new string[] { "Mã BN", "Họ tên", "Năm sinh", "Ngày vào viện", "Ngày ra viện", "Có BHYT", "Viện phí" };
-            bc.RongCot = new float[] { 55, 130, 55, 85, 85, 65, 85 };
-            bc.CotSo = new string[] { "GiaTri" };
+            bc.Cot = new string[] { "MaCB", "NoiDi", "NoiDen", "NgayBay", "SoGhe", "SoVeDaBan", "GiaTri" };
+            bc.TieuDeCot = new string[] { "Mã CB", "Nơi đi", "Nơi đến", "Ngày bay", "Số ghế", "Vé đã bán", "Doanh thu" };
+            bc.RongCot = new float[] { 60, 85, 85, 80, 60, 75, 120 };
+            bc.CotSo = new string[] { "SoGhe", "SoVeDaBan", "GiaTri" };
             bc.CotTong = "GiaTri";
 
             bc.XemVaXuatPdf();

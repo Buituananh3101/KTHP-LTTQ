@@ -27,9 +27,9 @@ namespace KTHP_LTTQ
 
             // >>> SỬA 5: 
             // 2.3 ComboBox 
-            cMaKhoa.ValueMember = "MaKhoa";
-            cMaKhoa.DisplayMember = "TenKhoa";
-            cMaKhoa.DataSource = db.ReadData("SELECT * FROM Khoa");
+            cMaHang.ValueMember = "MaHang";
+            cMaHang.DisplayMember = "TenHang";
+            cMaHang.DataSource = db.ReadData("SELECT * FROM HangHangKhong");
 
             // 2.3 dgv
             load();
@@ -51,13 +51,15 @@ namespace KTHP_LTTQ
             var r = dgv.CurrentRow?.DataBoundItem as DataRowView;
             if (r == null) return;
 
-            tMaBN.Text = r["MaBN"].ToString();
-            tHoTen.Text = r["HoTen"].ToString();
-            tNamSinh.Text = r["NamSinh"].ToString();
-            cMaKhoa.Text = r["TenKhoa"].ToString();
-            dNgayVao.Value = (DateTime)r["NgayVao"];
-            dNgayRa.Value = (DateTime)r["NgayRa"];
-            ckCoBHYT.Checked = Convert.ToBoolean(r["CoBHYT"]);
+            tMaCB.Text = r["MaCB"].ToString();
+            cMaHang.Text = r["TenHang"].ToString();
+            tNoiDi.Text = r["NoiDi"].ToString();
+            tNoiDen.Text = r["NoiDen"].ToString();
+            dNgayBay.Value = (DateTime)r["NgayBay"];
+            tSoGhe.Text = r["SoGhe"].ToString();
+            tSoVeDaBan.Text = r["SoVeDaBan"].ToString();
+            tGiaVe.Text = r["GiaVe"].ToString();
+
 
             //tTenSP.Text = r["TenSP"].ToString();
             //cMaLoai.Text = r["TenLoai"].ToString();
@@ -70,10 +72,13 @@ namespace KTHP_LTTQ
         {
             // >>> SỬA 8:
             // 2.4.1 trống
-            if (tMaBN.Text.Trim() == "" 
-                || tHoTen.Text.Trim() == "" 
-                || tNamSinh.Text.Trim() == "" 
-                || cMaKhoa.SelectedValue == null
+            if (tMaCB.Text.Trim() == "" 
+                || cMaHang.SelectedValue == null 
+                || tNoiDi.Text.Trim() == ""
+                || tNoiDen.Text.Trim() == ""
+                || tSoGhe.Text.Trim() == ""
+                || tSoVeDaBan.Text.Trim() == ""
+                || tGiaVe.Text.Trim() == ""
             )
             {MessageBox.Show("Vui lòng nhập đầy đủ thông tin, không để trống ô nào!");return;}
 
@@ -81,16 +86,15 @@ namespace KTHP_LTTQ
             //tSoLuong.Text.Trim() == ""
 
             // 2.4.2 dạng "XX" + n chữ số
-            string ma = tMaBN.Text.Trim();
-            if (ma.Length != 6 
-                || ma[0] != 'B' 
-                || ma[1] != 'N' 
-                || !ma.Substring(2).All(char.IsDigit)
-            )
-            { MessageBox.Show("Mã sai dạng"); return; }
+            string ma = tMaCB.Text.Trim();
+            if (ma.Length != 5
+                || ma[0]< 'A' || ma[0] > 'Z'
+                || ma[1] < 'A' || ma[1] > 'Z'
+                || !ma.Substring(2).All(char.IsDigit))
+            { MessageBox.Show("ma 2 chu hoa va 3 so"); return; }
 
             // 2.4.3 Mã không trùng
-            if (db.ReadData($"SELECT MaBN FROM BenhNhan WHERE MaBN = '{ma}'").Rows.Count > 0)
+            if (db.ReadData($"SELECT MaCB FROM ChuyenBay WHERE MaCB = '{ma}'").Rows.Count > 0)
             { MessageBox.Show("Mã đã tồn tại!"); return; }
 
             //// 2.4.4 Năm xuất bản từ 1900 đến năm hiện tại
@@ -100,14 +104,22 @@ namespace KTHP_LTTQ
             //    || nam > DateTime.Now.Year)
             //{ MessageBox.Show("Năm xuất bản phải là số từ 1900 đến " + DateTime.Now.Year + "!"); return; }
 
-            if (dNgayRa.Value.Date < dNgayVao.Value.Date)
-            { MessageBox.Show("Ngày ra viện không được nhỏ hơn ngày vào viện!"); return; }
+            if (tNoiDi.Text==tNoiDen.Text)
+            { MessageBox.Show("di den giong nhau!"); return; }
 
             //// 2.4.5 Số lượng >= 0
-            //int sl;
-            //if (!int.TryParse(tSoLuong.Text, out sl) 
-            //    || sl <= 0)
-            //{ MessageBox.Show("Số lượng phải là số nguyên >= 0!"); return; }
+            int ve,ghe;
+            if (
+                !int.TryParse(tSoGhe.Text, out ghe)
+               || ghe <= 0
+             )
+            { MessageBox.Show("Ghe duong"); return; }
+            if (!int.TryParse(tSoVeDaBan.Text, out ve)
+                || !int.TryParse(tSoGhe.Text, out ghe)
+                || ve<0
+                || ve>ghe
+              )
+            { MessageBox.Show("ve phai tu 0 den so ghe"); return; }
 
             //// 2.4.6 Đơn giá > 0
             //decimal dg;
@@ -118,14 +130,15 @@ namespace KTHP_LTTQ
             // >>> SỬA 9: 
             // 2.4.7 Hợp lệ -> thêm 
             db.ChangeData(
-                "INSERT INTO DonHang VALUES(@ma, @te, @tg, @na, @tl, @sl, @dg)",
-                new SqlParameter("@ma", tMaBN.Text.Trim()),
-                new SqlParameter("@te", tHoTen.Text.Trim()),
-                new SqlParameter("@tg", tNamSinh.Text.Trim()),
-                new SqlParameter("@na", cMaKhoa.SelectedValue),
-                new SqlParameter("@tl", dNgayVao.Value.Date),
-                new SqlParameter("@sl", dNgayRa.Value.Date),
-                new SqlParameter("@dg", ckCoBHYT.Checked)
+                "INSERT INTO ChuyenBay VALUES(@ma, @te, @tg, @na, @tl, @sl, @dg,@gv)",
+                new SqlParameter("@ma", tMaCB.Text.Trim()),
+                new SqlParameter("@te", cMaHang.SelectedValue),
+                new SqlParameter("@tg", tNoiDi.Text.Trim()),
+                new SqlParameter("@na", tNoiDen.Text.Trim()),
+                new SqlParameter("@tl", dNgayBay.Value.Date),
+                new SqlParameter("@sl", tSoGhe.Text.Trim()),
+                new SqlParameter("@dg", tSoVeDaBan.Text.Trim()),
+                new SqlParameter("@gv", tGiaVe.Text.Trim())
             );
 
                 //tMaSP.Text.Trim()),
@@ -149,8 +162,8 @@ namespace KTHP_LTTQ
 
             // >>> SỬA 10: 
             db.ChangeData(
-                "DELETE FROM BenhNhan WHERE MaBN = @ma",
-                new SqlParameter("@ma", dgv.CurrentRow.Cells["MaBN"].Value));
+                "DELETE FROM ChuyenBay WHERE MaCB = @ma",
+                new SqlParameter("@ma", dgv.CurrentRow.Cells["MaCB"].Value));
             load();
         }
 

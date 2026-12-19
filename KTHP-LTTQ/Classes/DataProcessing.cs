@@ -13,7 +13,7 @@ namespace KTHP_LTTQ.Classes
     internal class DataProcessing
     {
         // >>> SỬA 1: tên CSDL của đề
-        string strConnect = "Data Source=localhost\\SQLEXPRESS; Database=LTTQ_De06_QLBenhVien; Integrated Security=true";
+        string strConnect = "Data Source=localhost\\SQLEXPRESS; Database=LTTQ_De13_QLChuyenBay; Integrated Security=true";
         SqlConnection sqlConnection = null;
 
         void openConnect() { sqlConnection = new SqlConnection(strConnect); if (sqlConnection.State != ConnectionState.Open) sqlConnection.Open(); }
@@ -48,12 +48,11 @@ namespace KTHP_LTTQ.Classes
 
         // ===== 3.1 Phương thức tính "Giá trị" (không lưu trong CSDL) =====
         // >>> SỬA 2: công thức của đề
-        public static decimal TinhGiaTri(DateTime v, DateTime r, bool bh)
+        public static decimal TinhGiaTri(int ve, decimal gia, int ghe)
         {
-            int n = (r.Date - v.Date).Days;
-            decimal s = n * 300000m;
-            if (bh) s = s * 0.8m;
-            return s;
+            decimal dt = ve * gia;
+            if (ghe>0 && (decimal)ve / ghe>=0.9m) dt = dt * 1.05m;
+            return dt;
         }
 
         // Danh sách sách (JOIN lấy tên thể loại) + cột "GiaTri" tính bằng TinhGiaTri
@@ -62,23 +61,24 @@ namespace KTHP_LTTQ.Classes
         public DataTable Read(string ma = "")
         {
             string sql = @"select 
-                            MaBN,
-                            HoTen,
-                            NamSinh,
-                            TenKhoa,
-                            NgayVao,
-                            NgayRa,
-                            CoBHYT
-                        from BenhNhan b join Khoa k on b.MaKhoa=k.MaKhoa";
+	                        MaCB,
+	                        TenHang,
+	                        NoiDi,
+	                        NoiDen,
+	                        NgayBay,
+	                        SoGhe,
+	                        SoVeDaBan,
+	                        GiaVe
+                        from ChuyenBay c join HangHangKhong h on c.MaHang=h.MaHang";
             DataTable dt;
-            if (ma == "") dt = ReadData(sql + " ORDER BY MaBN");
-            else          dt = ReadData(sql + " WHERE k.MaKhoa = @ma ORDER BY d.MaBN", new SqlParameter("@ma", ma));
+            if (ma == "") dt = ReadData(sql + " ORDER BY MaCB");
+            else          dt = ReadData(sql + " WHERE h.MaHang = @ma ORDER BY c.MaCB", new SqlParameter("@ma", ma));
 
             dt.Columns.Add("GiaTri", typeof(decimal));
             foreach (DataRow r in dt.Rows)
-                r["GiaTri"] = TinhGiaTri((DateTime)r["NgayVao"],
-                                         (DateTime)r["NgayRa"],
-                                         Convert.ToBoolean(r["CoBHYT"])
+                r["GiaTri"] = TinhGiaTri(Convert.ToInt32(r["SoVeDaBan"]),
+                                         Convert.ToDecimal(r["GiaVe"]),
+                                         Convert.ToInt32(r["SoGhe"])
                                          );
 
             //Convert.ToInt32(r["SoLuong"]),
@@ -93,14 +93,13 @@ namespace KTHP_LTTQ.Classes
         // >>> SỬA 4: tên cột, tiêu đề, và danh sách cột tiền
         public static void DinhDangBang(DataGridView dgv)
         {
-            string[] cot = { "MaBN", "HoTen", "NamSinh", "TenKhoa", "NgayVao", "NgayRa", "CoBHYT", "GiaTri" };
-            string[] tieuDe = { "Mã BN", "Họ tên", "Năm sinh", "Khoa", "Ngày vào viện", "Ngày ra viện", "Có BHYT", "Viện phí" };
-            string[] cotTien = { "GiaTri" };
+            string[] cot = { "MaCB", "TenHang", "NoiDi", "NoiDen", "NgayBay", "SoGhe", "SoVeDaBan", "GiaVe", "GiaTri" };
+            string[] tieuDe = { "Mã CB", "Hãng", "Nơi đi", "Nơi đến", "Ngày bay", "Số ghế", "Vé đã bán", "Giá vé", "Doanh thu" };
+            string[] cotTien = { "GiaVe", "GiaTri" };
 
             for (int i = 0; i < cot.Length; i++) dgv.Columns[cot[i]].HeaderText = tieuDe[i];
 
-            dgv.Columns["NgayVao"].DefaultCellStyle.Format = "dd/MM/yyyy";
-            dgv.Columns["NgayRa"].DefaultCellStyle.Format = "dd/MM/yyyy";
+            dgv.Columns["NgayBay"].DefaultCellStyle.Format = "dd/MM/yyyy";
 
             foreach (string c in cotTien)
             {
