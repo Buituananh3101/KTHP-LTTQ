@@ -1,6 +1,6 @@
 ﻿namespace KTHP_LTTQ
 {
-    partial class frmQuanLyBenhNhan
+    partial class frmQuanLyChuyenBay
     {
         private System.ComponentModel.IContainer components = null;
 
@@ -244,7 +244,7 @@
             this.tNoiDen.Size = new System.Drawing.Size(300, 26);
             this.tNoiDen.TabIndex = 1;
             // 
-            // frmQuanLyBenhNhan
+            // frmQuanLyChuyenBay
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -272,8 +272,8 @@
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
-            this.Name = "frmQuanLyBenhNhan";
-            this.Text = "Quản lý - frmQuanLy";
+            this.Name = "frmQuanLyChuyenBay";
+            this.Text = "Quản lý Chuyến Bay- frmQuanLyChuyenBay";
             this.Load += new System.EventHandler(this.frmQuanLySach_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgv)).EndInit();
             this.ResumeLayout(false);

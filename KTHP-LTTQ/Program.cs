@@ -19,7 +19,7 @@ namespace KTHP_LTTQ
             SetProcessDPIAware();
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmQuanLyBenhNhan());
+            Application.Run(new frmQuanLyChuyenBay());
         }
     }
 }

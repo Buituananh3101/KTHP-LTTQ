@@ -7,11 +7,11 @@ using KTHP_LTTQ.Classes;
 
 namespace KTHP_LTTQ
 {
-    public partial class frmQuanLyBenhNhan : Form
+    public partial class frmQuanLyChuyenBay : Form
     {
         DataProcessing db = new DataProcessing();
 
-        public frmQuanLyBenhNhan()
+        public frmQuanLyChuyenBay()
         {
             InitializeComponent();
         }
